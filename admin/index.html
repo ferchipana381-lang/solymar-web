@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Administrativo · Solymar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  body { background: var(--dark); }
+  .admin-sidebar { position: fixed; top:0; left:0; bottom:0; width:240px; overflow-y:auto; z-index:100; }
+  .admin-content { margin-left: 240px; min-height: 100vh; }
+  .admin-topbar { background:var(--dark-2); border-bottom:1px solid rgba(255,255,255,0.06); padding:16px 32px; display:flex; align-items:center; justify-content:space-between; }
+  .admin-topbar h2 { font-family:var(--ff-display); font-size:22px; font-weight:300; color:var(--white); }
+  .section-tab { display:none; }
+  .section-tab.active { display:block; }
+  .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:16px; }
+  .form-row-3 { grid-template-columns:1fr 1fr 1fr; }
+  @media(max-width:768px) {
+    .admin-sidebar { display:none; }
+    .admin-content { margin-left:0; }
+    .form-row { grid-template-columns:1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="admin-sidebar">
+  <div class="admin-logo">
+    <div class="nav-brand" style="gap:10px">
+      <img src="../img/general/logo.png" alt="Solymar" style="width:36px;height:36px;object-fit:contain" onerror="this.style.display='none'">
+      <div class="logo-text">
+        <span class="logo-main" style="font-size:16px">SOLYMAR</span>
+        <span class="logo-sub">Panel Admin</span>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding:8px 0">
+    <div class="admin-nav-item active" onclick="showSection('dashboard')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Dashboard
+    </div>
+    <div class="admin-nav-item" onclick="showSection('reservas')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Reservas
+    </div>
+    <div class="admin-nav-item" onclick="showSection('establecimientos')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>
+      Establecimientos
+    </div>
+    <div class="admin-nav-item" onclick="showSection('habitaciones')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 9V5a2 2 0 012-2h16a2 2 0 012 2v4"/><path d="M2 13h20v8H2z"/><path d="M2 13v-2a2 2 0 012-2h16a2 2 0 012 2v2"/></svg>
+      Habitaciones
+    </div>
+    <div class="admin-nav-item" onclick="showSection('clientes')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      Clientes
+    </div>
+    <div class="admin-nav-item" onclick="showSection('ingresos')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>
+      Ingresos
+    </div>
+    <div class="admin-nav-item" onclick="showSection('mensajes')">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      Mensajes
+    </div>
+    <div style="margin-top:24px; padding:0 8px">
+      <div style="height:1px; background:rgba(255,255,255,0.05); margin:8px 0"></div>
+    </div>
+    <a href="../index.html" class="admin-nav-item" style="color:var(--muted)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+      Volver al sitio
+    </a>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<div class="admin-content">
+  <div class="admin-topbar">
+    <h2 id="currentSectionTitle" data-i18n="admin_dashboard">Dashboard</h2>
+    <div style="display:flex; align-items:center; gap:16px">
+      <div style="display:flex;align-items:center;gap:8px">
+        <img src="../img/general/logo.png" alt="Solymar" style="width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 1px 4px rgba(0,0,0,0.5))" onerror="this.outerHTML='<div style=\'width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#8a6e28,#b8973a);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:#0d0d0d\'>S</div>'">
+        <div>
+          <div style="font-size:13px;color:var(--white);font-weight:500" id="adminUserDisplay">SOLYMAR</div>
+          <div style="font-size:11px;color:var(--muted)" data-i18n="admin_subtitulo">Administrador</div>
+        </div>
+      </div>
+      <button onclick="adminLogout()" style="display:flex;align-items:center;gap:7px;background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#f87171;padding:7px 14px;border-radius:var(--radius-sm);font-family:var(--ff-body);font-size:13px;cursor:pointer;transition:all 0.3s ease" onmouseover="this.style.background='rgba(239,68,68,0.15)'" onmouseout="this.style.background='rgba(239,68,68,0.08)'">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16,17 21,12 16,7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Cerrar sesión
+      </button>
+    </div>
+  </div>
+
+  <div style="padding:32px">
+
+    <!-- ─ DASHBOARD ─ -->
+    <div id="section-dashboard" class="section-tab active">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <p class="sc-label">Reservas Totales</p>
+          <p class="sc-num" id="totalReservas">0</p>
+          <p class="sc-sub">↑ Actualizado</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label">Reservas Pendientes</p>
+          <p class="sc-num" id="pendientesCount">0</p>
+          <p class="sc-sub" style="color:var(--gold)">Por confirmar</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label" data-i18n="admin_establecimientos">Establecimientos</p>
+          <p class="sc-num">5</p>
+          <p class="sc-sub">Activos</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label" data-i18n="admin_habitaciones">Habitaciones</p>
+          <p class="sc-num">35</p>
+          <p class="sc-sub">En plataforma</p>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Últimas Reservas</h2>
+        <div style="overflow-x:auto">
+          <table class="admin-table" id="dashReservasTable">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Huésped</th>
+                <th>Hotel</th>
+                <th>Habitación</th>
+                <th>Check-in</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="dashReservasTbody">
+              <tr><td colspan="7" style="text-align:center; color:var(--muted); padding:40px">Sin reservas aún</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:24px">
+        <div class="admin-card">
+          <h2>Ocupación por Establecimiento</h2>
+          <div id="ocupacionChart">
+            <div style="display:flex; flex-direction:column; gap:12px">
+              <div class="ocupacion-item" data-hotel="Hostal La Kantuta" data-total="7"></div>
+              <div class="ocupacion-item" data-hotel="Hostal Venegas" data-total="7"></div>
+              <div class="ocupacion-item" data-hotel="Hostal Sonia" data-total="7"></div>
+              <div class="ocupacion-item" data-hotel="Hotel Lago Azul" data-total="7"></div>
+              <div class="ocupacion-item" data-hotel="Hostal Sol y Lago" data-total="7"></div>
+            </div>
+          </div>
+        </div>
+        <div class="admin-card">
+          <h2>Ingresos Proyectados</h2>
+          <div id="ingresosResumen">
+            <p style="font-size:12px; color:var(--muted); margin-bottom:6px">Total adelantos recibidos</p>
+            <p style="font-family:var(--ff-display); font-size:48px; font-weight:300; color:var(--gold-light)" id="totalAdelantos">0 Bs</p>
+            <p style="font-size:12px; color:var(--muted); margin-top:16px; margin-bottom:6px">Valor total de reservas</p>
+            <p style="font-family:var(--ff-display); font-size:28px; font-weight:300; color:var(--white)" id="valorTotal">0 Bs</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ RESERVAS ─ -->
+    <div id="section-reservas" class="section-tab">
+      <div class="admin-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0">Gestión de Reservas</h2>
+          <div style="display:flex; gap:10px">
+            <select id="filterEstado" class="form-select" style="font-size:13px; padding:8px 12px; width:auto">
+              <option value="">Todos los estados</option>
+              <option value="pendiente">Pendiente</option>
+              <option value="confirmado">Confirmado</option>
+              <option value="cancelado">Cancelado</option>
+            </select>
+            <button class="admin-btn secondary" onclick="exportReservas()">Exportar CSV</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto">
+          <table class="admin-table">
+            <thead>
+              <tr>
+                <th>Código</th>
+                <th>Nombre</th>
+                <th>Hotel</th>
+                <th>Habitación ID</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Personas</th>
+                <th>Adelanto</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="reservasTbody">
+              <tr><td colspan="10" style="text-align:center; color:var(--muted); padding:40px">Sin reservas registradas</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ ESTABLECIMIENTOS ─ -->
+    <div id="section-establecimientos" class="section-tab">
+      <div class="admin-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0">Establecimientos</h2>
+          <button class="admin-btn primary" onclick="toggleAddHotelForm()">+ Agregar Hotel</button>
+        </div>
+
+        <!-- Add hotel form -->
+        <div id="addHotelForm" style="display:none; background:var(--dark-3); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius-sm); padding:24px; margin-bottom:24px">
+          <h3 style="font-size:16px; font-weight:500; color:var(--white); margin-bottom:20px">Nuevo Establecimiento</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Nombre del establecimiento</label>
+              <input type="text" class="form-input" id="newHotelName" placeholder="Ej: Hostal Las Brisas">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Tipo</label>
+              <select class="form-select" id="newHotelType">
+                <option>Hostal</option>
+                <option>Hotel</option>
+                <option>Alojamiento</option>
+                <option>Apart Hotel</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Dirección</label>
+              <input type="text" class="form-input" id="newHotelAddress" placeholder="Calle, número, barrio">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teléfono</label>
+              <input type="tel" class="form-input" id="newHotelPhone" placeholder="+591...">
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:16px">
+            <label class="form-label">Descripción</label>
+            <textarea class="form-textarea" id="newHotelDesc" placeholder="Descripción del establecimiento..."></textarea>
+          </div>
+          <div style="display:flex; gap:12px">
+            <button class="admin-btn primary" onclick="addHotel()">Guardar Establecimiento</button>
+            <button class="admin-btn secondary" onclick="toggleAddHotelForm()">Cancelar</button>
+          </div>
+        </div>
+
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Tipo</th>
+              <th>Dirección</th>
+              <th>Teléfono</th>
+              <th>Habitaciones</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="hotelsTbody">
+            <!-- dynamic rows -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- EDIT HOTEL MODAL -->
+    <div id="editHotelOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); backdrop-filter:blur(6px); z-index:9999; align-items:center; justify-content:center;">
+      <div style="background:var(--dark-2); border:1px solid rgba(184,151,58,0.25); border-radius:var(--radius); padding:32px; width:100%; max-width:600px; max-height:90vh; overflow-y:auto; margin:20px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px">
+          <h2 style="font-family:var(--ff-display); font-size:24px; font-weight:300; color:var(--white); border:none; padding:0; margin:0">Editar Establecimiento</h2>
+          <button onclick="closeEditHotel()" style="background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer; padding:4px 8px">✕</button>
+        </div>
+        <input type="hidden" id="editHotelId">
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Nombre *</label>
+            <input type="text" class="form-input" id="editHotelName" placeholder="Nombre del establecimiento">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Tipo</label>
+            <select class="form-select" id="editHotelType">
+              <option>Hostal</option><option>Hotel</option><option>Alojamiento</option><option>Apart Hotel</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Dirección</label>
+            <input type="text" class="form-input" id="editHotelAddress">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Teléfono</label>
+            <input type="tel" class="form-input" id="editHotelPhone">
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">WhatsApp</label>
+            <input type="tel" class="form-input" id="editHotelWhatsapp">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Correo electrónico</label>
+            <input type="email" class="form-input" id="editHotelEmail">
+          </div>
+        </div>
+        <div class="form-row" style="margin-bottom:14px">
+          <div class="form-group">
+            <label class="form-label">Precio desde (Bs)</label>
+            <input type="number" class="form-input" id="editHotelPrice" min="0">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Estado</label>
+            <select class="form-select" id="editHotelStatus">
+              <option value="Activo">Activo</option>
+              <option value="Inactivo">Inactivo</option>
+              <option value="Mantenimiento">En mantenimiento</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Descripción</label>
+          <textarea class="form-textarea" id="editHotelDesc" rows="3"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:14px">
+          <label class="form-label">Servicios (separados por coma)</label>
+          <input type="text" class="form-input" id="editHotelServices" placeholder="WiFi, TV Cable, Garaje, Baño Privado...">
+        </div>
+        <div class="form-group" style="margin-bottom:20px">
+          <label class="form-label">URL de imagen de portada</label>
+          <input type="url" class="form-input" id="editHotelImage" placeholder="https://...">
+        </div>
+        <div style="display:flex; gap:12px">
+          <button onclick="saveEditHotel()" class="admin-btn primary" style="flex:1">💾 Guardar cambios</button>
+          <button onclick="closeEditHotel()" class="admin-btn secondary">Cancelar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ HABITACIONES ─ -->
+    <div id="section-habitaciones" class="section-tab">
+      <!-- FORMULARIO AGREGAR HABITACIÓN -->
+      <div class="admin-card" id="addRoomForm" style="display:none; margin-bottom:24px">
+        <h2 style="margin-bottom:20px">Agregar Habitación</h2>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Número de Habitación *</label>
+            <input type="text" class="form-input" id="newRoomNumber" placeholder="Ej: 101, 50, 7">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Establecimiento *</label>
+            <select class="form-select" id="newRoomHotel">
+              <option value="">Seleccionar...</option>
+              <option>Hostal La Kantuta</option>
+              <option>Hostal Venegas</option>
+              <option>Hostal Sonia</option>
+              <option>Hotel Lago Azul</option>
+              <option>Hostal Sol y Lago</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row form-row-3">
+          <div class="form-group">
+            <label class="form-label">Tipo *</label>
+            <select class="form-select" id="newRoomType">
+              <option value="Matrimonial">Matrimonial (2 pers.)</option>
+              <option value="Doble">Doble (2 pers.)</option>
+              <option value="Triple">Triple (3 pers.)</option>
+              <option value="Cuádruple">Cuádruple (4 pers.)</option>
+              <option value="Matrimonial + 1 Simple">Matrimonial + 1 Simple (3 pers.)</option>
+              <option value="Matrimonial + 2 Simples">Matrimonial + 2 Simples (4 pers.)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Capacidad (personas) *</label>
+            <input type="number" class="form-input" id="newRoomCapacity" min="1" max="10" value="2">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Precio por noche (Bs) *</label>
+            <input type="number" class="form-input" id="newRoomPrice" min="0" placeholder="Ej: 160">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Estado</label>
+            <select class="form-select" id="newRoomStatus">
+              <option value="Disponible">Disponible</option>
+              <option value="Ocupada">Ocupada</option>
+              <option value="Mantenimiento">En mantenimiento</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">URL Imagen (opcional)</label>
+            <input type="text" class="form-input" id="newRoomImage" placeholder="https://...">
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; margin-top:8px">
+          <button class="admin-btn" onclick="addRoom()">✓ Guardar Habitación</button>
+          <button class="admin-btn secondary" onclick="toggleAddRoomForm()">Cancelar</button>
+        </div>
+      </div>
+
+      <!-- TABLA DE HABITACIONES -->
+      <div class="admin-card">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:20px; flex-wrap:wrap; gap:12px">
+          <h2 style="margin-bottom:0; border-bottom:none; padding-bottom:0">Gestión de Habitaciones</h2>
+          <div style="display:flex; gap:10px; flex-wrap:wrap">
+            <select class="form-select" id="filterHotel" style="font-size:13px; padding:8px 12px; width:auto" onchange="filterRooms()">
+              <option value="">Todos los establecimientos</option>
+              <option>Hostal La Kantuta</option>
+              <option>Hostal Venegas</option>
+              <option>Hostal Sonia</option>
+              <option>Hotel Lago Azul</option>
+              <option>Hostal Sol y Lago</option>
+            </select>
+            <button class="admin-btn" onclick="toggleAddRoomForm()" id="btnAddRoom">+ Agregar Habitación</button>
+          </div>
+        </div>
+        <!-- Resumen por establecimiento -->
+        <div id="roomsSummary" style="display:flex; flex-wrap:wrap; gap:12px; margin-bottom:20px"></div>
+        <div style="overflow-x:auto">
+          <table class="admin-table" id="roomsTable">
+            <thead>
+              <tr>
+                <th>Número</th>
+                <th>Establecimiento</th>
+                <th>Tipo</th>
+                <th>Capacidad</th>
+                <th>Precio/noche (Bs)</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="roomsTbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- MODAL EDITAR HABITACIÓN -->
+      <div id="editRoomOverlay" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center">
+        <div style="background:var(--dark-2); border:1px solid rgba(184,151,58,0.25); border-radius:var(--radius); padding:32px; width:100%; max-width:580px; max-height:90vh; overflow-y:auto">
+          <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:24px">
+            <h2 style="font-family:var(--ff-display); font-size:22px; font-weight:300; color:var(--white); margin:0">Editar Habitación</h2>
+            <button onclick="closeEditRoom()" style="background:none; border:none; color:var(--muted); font-size:20px; cursor:pointer">✕</button>
+          </div>
+          <input type="hidden" id="editRoomId">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Número *</label>
+              <input type="text" class="form-input" id="editRoomNumber">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Establecimiento *</label>
+              <select class="form-select" id="editRoomHotel">
+                <option>Hostal La Kantuta</option>
+                <option>Hostal Venegas</option>
+                <option>Hostal Sonia</option>
+                <option>Hotel Lago Azul</option>
+                <option>Hostal Sol y Lago</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row form-row-3">
+            <div class="form-group">
+              <label class="form-label">Tipo *</label>
+              <select class="form-select" id="editRoomType">
+                <option value="Matrimonial">Matrimonial (2 pers.)</option>
+                <option value="Doble">Doble (2 pers.)</option>
+                <option value="Triple">Triple (3 pers.)</option>
+                <option value="Cuádruple">Cuádruple (4 pers.)</option>
+                <option value="Matrimonial + 1 Simple">Matrimonial + 1 Simple (3 pers.)</option>
+                <option value="Matrimonial + 2 Simples">Matrimonial + 2 Simples (4 pers.)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Capacidad</label>
+              <input type="number" class="form-input" id="editRoomCapacity" min="1" max="10">
+            </div>
+            <div class="form-group">
+              <label class="form-label">Precio (Bs)</label>
+              <input type="number" class="form-input" id="editRoomPrice" min="0">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Estado</label>
+              <select class="form-select" id="editRoomStatus">
+                <option value="Disponible">Disponible</option>
+                <option value="Ocupada">Ocupada</option>
+                <option value="Mantenimiento">En mantenimiento</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">URL Imagen</label>
+              <input type="text" class="form-input" id="editRoomImage" placeholder="https://...">
+            </div>
+          </div>
+          <div style="display:flex; gap:10px; margin-top:16px">
+            <button class="admin-btn" onclick="saveEditRoom()">✓ Guardar cambios</button>
+            <button class="admin-btn secondary" onclick="closeEditRoom()">Cancelar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─ CLIENTES ─ -->
+    <div id="section-clientes" class="section-tab">
+      <div class="admin-card">
+        <h2>Clientes Registrados</h2>
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>Apellido</th>
+              <th>Correo</th>
+              <th>Teléfono</th>
+              <th>Nacionalidad</th>
+              <th data-i18n="admin_reservas">Reservas</th>
+            </tr>
+          </thead>
+          <tbody id="clientesTbody">
+            <tr><td colspan="6" style="text-align:center; color:var(--muted); padding:40px">Sin clientes registrados</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ─ INGRESOS ─ -->
+    <div id="section-ingresos" class="section-tab">
+      <div class="stat-cards">
+        <div class="stat-card">
+          <p class="sc-label">Adelantos Recibidos</p>
+          <p class="sc-num" id="ing1">0 Bs</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label">Valor Total Reservas</p>
+          <p class="sc-num" id="ing2">0 Bs</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label">Reservas Confirmadas</p>
+          <p class="sc-num" id="ing3">0</p>
+        </div>
+        <div class="stat-card">
+          <p class="sc-label">Ticket Promedio</p>
+          <p class="sc-num" id="ing4">0 Bs</p>
+        </div>
+      </div>
+      <div class="admin-card">
+        <h2>Resumen por Establecimiento</h2>
+        <table class="admin-table" id="ingresosTable">
+          <thead>
+            <tr>
+              <th>Establecimiento</th>
+              <th>Reservas</th>
+              <th>Adelantos</th>
+              <th>Ingresos proyectados</th>
+            </tr>
+          </thead>
+          <tbody id="ingresosTbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+
+    <!-- MENSAJES DE CONTACTO -->
+    <div id="section-mensajes" class="section-tab">
+      <div class="admin-card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <h2 style="margin-bottom:0;border-bottom:none;padding-bottom:0">Mensajes de Contacto</h2>
+          <button class="admin-btn" onclick="clearMessages()" style="font-size:12px;padding:6px 14px">Limpiar todos</button>
+        </div>
+        <div id="messagesContainer">
+          <p style="color:var(--muted);text-align:center;padding:40px">Cargando mensajes...</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  /* ─────────────────────────────────────────
+     SOLYMAR AUTH GUARD
+     Redirige a login si no hay sesión activa
+  ───────────────────────────────────────── */
+  (function () {
+    const SESSION_KEY = 'solymar_admin_auth';
+    const SESSION_VAL = 'authenticated_v1';
+    if (sessionStorage.getItem(SESSION_KEY) !== SESSION_VAL) {
+      window.location.replace('login.html');
+    }
+  })();
+
+
+// ── DATA ──
+// ─────────────────────────────────────────────────────────────────
+//  HABITACIONES REALES – Solymar Copacabana
+//  Datos iniciales. Se persisten en localStorage bajo 'solymar_rooms'
+//  Precio base = precio POR PERSONA × capacidad de la habitación
+// ─────────────────────────────────────────────────────────────────
+const ROOMS_DEFAULT = [
+  // ── Hostal La Kantuta (hab. 50-69 · 80 Bs/persona) ─────────────
+  { id:'KNT-50',  number:'50',  hotel:'Hostal La Kantuta', type:'Matrimonial',            capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-51',  number:'51',  hotel:'Hostal La Kantuta', type:'Matrimonial',            capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-52',  number:'52',  hotel:'Hostal La Kantuta', type:'Matrimonial',            capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-53',  number:'53',  hotel:'Hostal La Kantuta', type:'Doble',                  capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-54',  number:'54',  hotel:'Hostal La Kantuta', type:'Doble',                  capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-55',  number:'55',  hotel:'Hostal La Kantuta', type:'Doble',                  capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-56',  number:'56',  hotel:'Hostal La Kantuta', type:'Triple',                 capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-57',  number:'57',  hotel:'Hostal La Kantuta', type:'Triple',                 capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-58',  number:'58',  hotel:'Hostal La Kantuta', type:'Triple',                 capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-59',  number:'59',  hotel:'Hostal La Kantuta', type:'Cuádruple',              capacity:4, price:320, status:'Disponible', image:'' },
+  { id:'KNT-60',  number:'60',  hotel:'Hostal La Kantuta', type:'Cuádruple',              capacity:4, price:320, status:'Disponible', image:'' },
+  { id:'KNT-61',  number:'61',  hotel:'Hostal La Kantuta', type:'Matrimonial + 1 Simple', capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-62',  number:'62',  hotel:'Hostal La Kantuta', type:'Matrimonial + 1 Simple', capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-63',  number:'63',  hotel:'Hostal La Kantuta', type:'Matrimonial + 1 Simple', capacity:3, price:240, status:'Disponible', image:'' },
+  { id:'KNT-64',  number:'64',  hotel:'Hostal La Kantuta', type:'Matrimonial + 2 Simples',capacity:4, price:320, status:'Disponible', image:'' },
+  { id:'KNT-65',  number:'65',  hotel:'Hostal La Kantuta', type:'Matrimonial + 2 Simples',capacity:4, price:320, status:'Disponible', image:'' },
+  { id:'KNT-66',  number:'66',  hotel:'Hostal La Kantuta', type:'Matrimonial + 2 Simples',capacity:4, price:320, status:'Disponible', image:'' },
+  { id:'KNT-67',  number:'67',  hotel:'Hostal La Kantuta', type:'Matrimonial',            capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-68',  number:'68',  hotel:'Hostal La Kantuta', type:'Doble',                  capacity:2, price:160, status:'Disponible', image:'' },
+  { id:'KNT-69',  number:'69',  hotel:'Hostal La Kantuta', type:'Triple',                 capacity:3, price:240, status:'Disponible', image:'' },
+
+  // ── Hostal Venegas (hab. 7-18 · 100 Bs/persona) ────────────────
+  { id:'VEN-7',   number:'7',   hotel:'Hostal Venegas', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'VEN-8',   number:'8',   hotel:'Hostal Venegas', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'VEN-9',   number:'9',   hotel:'Hostal Venegas', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'VEN-10',  number:'10',  hotel:'Hostal Venegas', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'VEN-11',  number:'11',  hotel:'Hostal Venegas', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'VEN-12',  number:'12',  hotel:'Hostal Venegas', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'VEN-13',  number:'13',  hotel:'Hostal Venegas', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'VEN-14',  number:'14',  hotel:'Hostal Venegas', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'VEN-15',  number:'15',  hotel:'Hostal Venegas', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'VEN-16',  number:'16',  hotel:'Hostal Venegas', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'VEN-17',  number:'17',  hotel:'Hostal Venegas', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'VEN-18',  number:'18',  hotel:'Hostal Venegas', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+
+  // ── Hostal Sonia (hab. 101-128 · 100 Bs/persona) ───────────────
+  { id:'SON-101', number:'101', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-102', number:'102', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-103', number:'103', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-104', number:'104', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-105', number:'105', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-106', number:'106', hotel:'Hostal Sonia', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-107', number:'107', hotel:'Hostal Sonia', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-108', number:'108', hotel:'Hostal Sonia', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-109', number:'109', hotel:'Hostal Sonia', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-110', number:'110', hotel:'Hostal Sonia', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-111', number:'111', hotel:'Hostal Sonia', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-112', number:'112', hotel:'Hostal Sonia', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-113', number:'113', hotel:'Hostal Sonia', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-114', number:'114', hotel:'Hostal Sonia', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-115', number:'115', hotel:'Hostal Sonia', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-116', number:'116', hotel:'Hostal Sonia', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-117', number:'117', hotel:'Hostal Sonia', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-118', number:'118', hotel:'Hostal Sonia', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-119', number:'119', hotel:'Hostal Sonia', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-120', number:'120', hotel:'Hostal Sonia', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-121', number:'121', hotel:'Hostal Sonia', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-122', number:'122', hotel:'Hostal Sonia', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SON-123', number:'123', hotel:'Hostal Sonia', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-124', number:'124', hotel:'Hostal Sonia', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-125', number:'125', hotel:'Hostal Sonia', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-126', number:'126', hotel:'Hostal Sonia', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SON-127', number:'127', hotel:'Hostal Sonia', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SON-128', number:'128', hotel:'Hostal Sonia', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+
+  // ── Hotel Lago Azul (hab. 101-112 y 201-212 · 180 Bs/persona) ──
+  { id:'LAZ-101', number:'101', hotel:'Hotel Lago Azul', type:'Matrimonial',            capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-102', number:'102', hotel:'Hotel Lago Azul', type:'Matrimonial',            capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-103', number:'103', hotel:'Hotel Lago Azul', type:'Doble',                  capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-104', number:'104', hotel:'Hotel Lago Azul', type:'Doble',                  capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-105', number:'105', hotel:'Hotel Lago Azul', type:'Triple',                 capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-106', number:'106', hotel:'Hotel Lago Azul', type:'Triple',                 capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-107', number:'107', hotel:'Hotel Lago Azul', type:'Cuádruple',              capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-108', number:'108', hotel:'Hotel Lago Azul', type:'Cuádruple',              capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-109', number:'109', hotel:'Hotel Lago Azul', type:'Matrimonial + 1 Simple', capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-110', number:'110', hotel:'Hotel Lago Azul', type:'Matrimonial + 1 Simple', capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-111', number:'111', hotel:'Hotel Lago Azul', type:'Matrimonial + 2 Simples',capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-112', number:'112', hotel:'Hotel Lago Azul', type:'Matrimonial + 2 Simples',capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-201', number:'201', hotel:'Hotel Lago Azul', type:'Matrimonial',            capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-202', number:'202', hotel:'Hotel Lago Azul', type:'Matrimonial',            capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-203', number:'203', hotel:'Hotel Lago Azul', type:'Doble',                  capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-204', number:'204', hotel:'Hotel Lago Azul', type:'Doble',                  capacity:2, price:360, status:'Disponible', image:'' },
+  { id:'LAZ-205', number:'205', hotel:'Hotel Lago Azul', type:'Triple',                 capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-206', number:'206', hotel:'Hotel Lago Azul', type:'Triple',                 capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-207', number:'207', hotel:'Hotel Lago Azul', type:'Cuádruple',              capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-208', number:'208', hotel:'Hotel Lago Azul', type:'Cuádruple',              capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-209', number:'209', hotel:'Hotel Lago Azul', type:'Matrimonial + 1 Simple', capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-210', number:'210', hotel:'Hotel Lago Azul', type:'Matrimonial + 1 Simple', capacity:3, price:540, status:'Disponible', image:'' },
+  { id:'LAZ-211', number:'211', hotel:'Hotel Lago Azul', type:'Matrimonial + 2 Simples',capacity:4, price:720, status:'Disponible', image:'' },
+  { id:'LAZ-212', number:'212', hotel:'Hotel Lago Azul', type:'Matrimonial + 2 Simples',capacity:4, price:720, status:'Disponible', image:'' },
+
+  // ── Hostal Sol y Lago (cabañas 1-12 · 100 Bs/persona) ──────────
+  { id:'SOL-1',   number:'1',   hotel:'Hostal Sol y Lago', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SOL-2',   number:'2',   hotel:'Hostal Sol y Lago', type:'Matrimonial',            capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SOL-3',   number:'3',   hotel:'Hostal Sol y Lago', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SOL-4',   number:'4',   hotel:'Hostal Sol y Lago', type:'Doble',                  capacity:2, price:200, status:'Disponible', image:'' },
+  { id:'SOL-5',   number:'5',   hotel:'Hostal Sol y Lago', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SOL-6',   number:'6',   hotel:'Hostal Sol y Lago', type:'Triple',                 capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SOL-7',   number:'7',   hotel:'Hostal Sol y Lago', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SOL-8',   number:'8',   hotel:'Hostal Sol y Lago', type:'Cuádruple',              capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SOL-9',   number:'9',   hotel:'Hostal Sol y Lago', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SOL-10',  number:'10',  hotel:'Hostal Sol y Lago', type:'Matrimonial + 1 Simple', capacity:3, price:300, status:'Disponible', image:'' },
+  { id:'SOL-11',  number:'11',  hotel:'Hostal Sol y Lago', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+  { id:'SOL-12',  number:'12',  hotel:'Hostal Sol y Lago', type:'Matrimonial + 2 Simples',capacity:4, price:400, status:'Disponible', image:'' },
+];
+
+// ── Persistencia en localStorage ──────────────────────────────────
+function getRooms() {
+  try {
+    // getHotels() ya habrá forzado la versión si es necesario
+    if (localStorage.getItem('solymar_data_version') !== DATA_VERSION) {
+      localStorage.setItem('solymar_rooms', JSON.stringify(ROOMS_DEFAULT));
+      return JSON.parse(JSON.stringify(ROOMS_DEFAULT));
+    }
+    const saved = localStorage.getItem('solymar_rooms');
+    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(ROOMS_DEFAULT));
+  } catch(e) {
+    return JSON.parse(JSON.stringify(ROOMS_DEFAULT));
+  }
+}
+function saveRooms(rooms) {
+  try {
+    localStorage.setItem('solymar_rooms', JSON.stringify(rooms));
+    localStorage.setItem('solymar_data_version', DATA_VERSION);
+  } catch(e) {}
+}
+
+// ── NAVIGATION ──
+function showSection(name) {
+  document.querySelectorAll('.section-tab').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-' + name).classList.add('active');
+  event.currentTarget.classList.add('active');
+
+  const titles = {
+    dashboard: 'Dashboard',
+    reservas: 'Reservas',
+    establecimientos: 'Establecimientos',
+    habitaciones: 'Habitaciones',
+    clientes: 'Clientes',
+    ingresos: 'Ingresos',
+    mensajes: 'Mensajes de Contacto'
+  };
+  document.getElementById('currentSectionTitle').textContent = titles[name] || name;
+
+  if (name === 'habitaciones') renderRooms();
+  if (name === 'ingresos') renderIngresos();
+  if (name === 'mensajes') loadMessages();
+  if (name === 'reservas' || name === 'clientes') loadReservations();
+  if (name === 'establecimientos') renderHotelsTable();
+}
+
+// ── ROOMS: renderizar tabla ────────────────────────────────────────
+function renderRooms(filter) {
+  filter = filter !== undefined ? filter : (document.getElementById('filterHotel')?.value || '');
+  const rooms = getRooms();
+  const visible = filter ? rooms.filter(r => r.hotel === filter) : rooms;
+
+  // Resumen por establecimiento
+  const summary = document.getElementById('roomsSummary');
+  if (summary) {
+    const hotels = ['Hostal La Kantuta','Hostal Venegas','Hostal Sonia','Hotel Lago Azul','Hostal Sol y Lago'];
+    summary.innerHTML = hotels.map(h => {
+      const total = rooms.filter(r => r.hotel === h).length;
+      const disp  = rooms.filter(r => r.hotel === h && r.status === 'Disponible').length;
+      const ocup  = rooms.filter(r => r.hotel === h && r.status === 'Ocupada').length;
+      if (!total) return '';
+      return `<div style="background:var(--dark-3);border:1px solid rgba(255,255,255,0.07);border-radius:var(--radius-sm);padding:10px 16px;font-size:13px;min-width:160px">
+        <p style="color:var(--gold-light);font-weight:500;margin-bottom:4px">${h}</p>
+        <p style="color:var(--muted)">${total} hab. · <span style="color:#22c55e">${disp} disp.</span> · <span style="color:#f59e0b">${ocup} ocup.</span></p>
+      </div>`;
+    }).join('');
+  }
+
+  // Tabla
+  const tbody = document.getElementById('roomsTbody');
+  if (!visible.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:40px">Sin habitaciones registradas</td></tr>';
+    return;
+  }
+  const statusColor = { 'Disponible':'confirmed', 'Ocupada':'pending', 'Mantenimiento':'cancelled' };
+  tbody.innerHTML = visible.map(r => `
+    <tr>
+      <td style="font-weight:600;font-size:15px;color:var(--gold-light)">${r.number}</td>
+      <td style="font-size:13px">${r.hotel}</td>
+      <td>${r.type}</td>
+      <td style="text-align:center">${r.capacity} pers.</td>
+      <td style="font-weight:500;color:var(--gold-light)">${r.price} Bs</td>
+      <td><span class="status-pill ${statusColor[r.status] || 'pending'}">${r.status}</span></td>
+      <td>
+        <div class="admin-btn-group" style="gap:6px;flex-wrap:wrap">
+          <button class="admin-btn" style="font-size:12px;padding:5px 10px" onclick="openReserveFromRoom('${r.id}')">Reservar</button>
+          <button class="admin-btn secondary" style="font-size:12px;padding:5px 10px" onclick="cycleRoomStatus('${r.id}')">
+            ${r.status === 'Disponible' ? '→ Ocupada' : r.status === 'Ocupada' ? '→ Disponible' : '→ Disponible'}
+          </button>
+          <button class="admin-btn secondary" style="font-size:12px;padding:5px 10px" onclick="openEditRoom('${r.id}')">✎ Editar</button>
+          <button class="admin-btn" style="font-size:12px;padding:5px 10px;background:rgba(239,68,68,0.15);border-color:rgba(239,68,68,0.4);color:#f87171" onclick="deleteRoom('${r.id}')">✕ Eliminar</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterRooms() {
+  const val = document.getElementById('filterHotel').value;
+  renderRooms(val);
+}
+
+// Ciclar estado: Disponible → Ocupada → Mantenimiento → Disponible
+function cycleRoomStatus(id) {
+  const rooms = getRooms();
+  const room = rooms.find(r => r.id === id);
+  if (!room) return;
+  const cycle = { 'Disponible':'Ocupada', 'Ocupada':'Mantenimiento', 'Mantenimiento':'Disponible' };
+  room.status = cycle[room.status] || 'Disponible';
+  saveRooms(rooms);
+  renderRooms();
+}
+
+// Agregar habitación nueva
+function toggleAddRoomForm() {
+  const form = document.getElementById('addRoomForm');
+  const btn  = document.getElementById('btnAddRoom');
+  const visible = form.style.display !== 'none';
+  form.style.display = visible ? 'none' : 'block';
+  btn.textContent = visible ? '+ Agregar Habitación' : '✕ Cancelar';
+  if (!visible) form.scrollIntoView({ behavior:'smooth', block:'nearest' });
+}
+
+function addRoom() {
+  const number   = document.getElementById('newRoomNumber').value.trim();
+  const hotel    = document.getElementById('newRoomHotel').value;
+  const type     = document.getElementById('newRoomType').value;
+  const capacity = parseInt(document.getElementById('newRoomCapacity').value) || 2;
+  const price    = parseInt(document.getElementById('newRoomPrice').value)    || 0;
+  const status   = document.getElementById('newRoomStatus').value;
+  const image    = document.getElementById('newRoomImage').value.trim();
+
+  if (!number || !hotel) {
+    alert('Por favor ingresa el número y selecciona el establecimiento.'); return;
+  }
+
+  const rooms = getRooms();
+  // Verificar duplicado
+  if (rooms.find(r => r.number === number && r.hotel === hotel)) {
+    alert(`Ya existe la habitación ${number} en ${hotel}.`); return;
+  }
+
+  const prefix = {'Hostal La Kantuta':'KNT','Hostal Venegas':'VEN','Hostal Sonia':'SON','Hotel Lago Azul':'LAZ','Hostal Sol y Lago':'SOL'}[hotel] || 'HAB';
+  const id = `${prefix}-${number}-${Date.now()}`;
+  rooms.push({ id, number, hotel, type, capacity, price, status, image });
+  saveRooms(rooms);
+
+  // Limpiar formulario
+  document.getElementById('newRoomNumber').value  = '';
+  document.getElementById('newRoomHotel').value   = '';
+  document.getElementById('newRoomPrice').value   = '';
+  document.getElementById('newRoomImage').value   = '';
+  document.getElementById('newRoomCapacity').value = '2';
+  document.getElementById('newRoomStatus').value  = 'Disponible';
+
+  toggleAddRoomForm();
+
+  // Aplicar filtro al establecimiento recién agregado
+  const filterSel = document.getElementById('filterHotel');
+  if (filterSel) filterSel.value = hotel;
+  renderRooms(hotel);
+
+  showAdminToast(`Habitación ${number} agregada en ${hotel}`);
+}
+
+// Editar habitación
+function openEditRoom(id) {
+  const rooms = getRooms();
+  const r = rooms.find(r => r.id === id);
+  if (!r) return;
+  document.getElementById('editRoomId').value       = r.id;
+  document.getElementById('editRoomNumber').value   = r.number;
+  document.getElementById('editRoomHotel').value    = r.hotel;
+  document.getElementById('editRoomType').value     = r.type;
+  document.getElementById('editRoomCapacity').value = r.capacity;
+  document.getElementById('editRoomPrice').value    = r.price;
+  document.getElementById('editRoomStatus').value   = r.status;
+  document.getElementById('editRoomImage').value    = r.image || '';
+  const overlay = document.getElementById('editRoomOverlay');
+  overlay.style.display = 'flex';
+}
+
+function closeEditRoom() {
+  document.getElementById('editRoomOverlay').style.display = 'none';
+}
+
+function saveEditRoom() {
+  const id       = document.getElementById('editRoomId').value;
+  const number   = document.getElementById('editRoomNumber').value.trim();
+  const hotel    = document.getElementById('editRoomHotel').value;
+  const type     = document.getElementById('editRoomType').value;
+  const capacity = parseInt(document.getElementById('editRoomCapacity').value) || 2;
+  const price    = parseInt(document.getElementById('editRoomPrice').value)    || 0;
+  const status   = document.getElementById('editRoomStatus').value;
+  const image    = document.getElementById('editRoomImage').value.trim();
+
+  if (!number || !hotel) { alert('Número y establecimiento son obligatorios.'); return; }
+
+  const rooms = getRooms();
+  const idx   = rooms.findIndex(r => r.id === id);
+  if (idx === -1) return;
+  rooms[idx] = { ...rooms[idx], number, hotel, type, capacity, price, status, image };
+  saveRooms(rooms);
+  closeEditRoom();
+  renderRooms();
+  showAdminToast(`Habitación ${number} actualizada`);
+}
+
+// Eliminar habitación
+function deleteRoom(id) {
+  const rooms = getRooms();
+  const room  = rooms.find(r => r.id === id);
+  if (!room) return;
+  if (!confirm(`¿Eliminar habitación ${room.number} (${room.hotel})?`)) return;
+  saveRooms(rooms.filter(r => r.id !== id));
+  renderRooms();
+  showAdminToast(`Habitación ${room.number} eliminada`);
+}
+
+// Abrir modal de reserva directamente desde habitación
+function openReserveFromRoom(id) {
+  const rooms = getRooms();
+  const r = rooms.find(r => r.id === id);
+  if (!r) return;
+  // Ir a sección reservas y pre-llenar
+  document.querySelectorAll('.section-tab').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('section-reservas')?.classList.add('active');
+  document.getElementById('currentSectionTitle').textContent = 'Reservas';
+  loadReservations();
+  // Pre-seleccionar hotel y habitación si los selectores existen
+  setTimeout(() => {
+    const hSel = document.getElementById('reservaHotel');
+    if (hSel) { hSel.value = r.hotel; hSel.dispatchEvent(new Event('change')); }
+    setTimeout(() => {
+      const rSel = document.getElementById('reservaHabitacion');
+      if (rSel) rSel.value = r.number;
+    }, 100);
+  }, 100);
+}
+
+// Toast de notificación
+function showAdminToast(msg) {
+  const t = document.createElement('div');
+  t.style.cssText = 'position:fixed;bottom:30px;right:30px;background:var(--dark-3);border:1px solid rgba(184,151,58,0.4);color:var(--gold-light);padding:12px 22px;border-radius:var(--radius-sm);font-size:14px;z-index:99999;animation:fadeIn .25s ease;box-shadow:0 4px 20px rgba(0,0,0,0.5)';
+  t.textContent = '✓ ' + msg;
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// Cerrar modal editar con click fuera
+document.addEventListener('click', e => {
+  const overlay = document.getElementById('editRoomOverlay');
+  if (overlay && e.target === overlay) closeEditRoom();
+});
+
+// ── RESERVATIONS ──
+function loadReservations() {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+
+  // Dashboard stats
+  const totalEl = document.getElementById('totalReservas');
+  const pendEl = document.getElementById('pendientesCount');
+  if (totalEl) totalEl.textContent = reservations.length;
+  if (pendEl) pendEl.textContent = reservations.filter(r => r.estado === 'pendiente').length;
+
+  // Adelantos
+  const totalAdelantos = reservations.reduce((s, r) => s + (parseFloat(r.adelanto) || 0), 0);
+  const el1 = document.getElementById('totalAdelantos');
+  const el2 = document.getElementById('valorTotal');
+  if (el1) el1.textContent = 'Bs ' + totalAdelantos.toFixed(0);
+  if (el2) el2.textContent = 'Bs ' + (totalAdelantos * 3.5).toFixed(0);
+
+  const ing1 = document.getElementById('ing1');
+  if (ing1) ing1.textContent = 'Bs ' + totalAdelantos.toFixed(0);
+
+  // Dashboard table
+  const dashTbody = document.getElementById('dashReservasTbody');
+  if (dashTbody) {
+    if (reservations.length === 0) {
+      dashTbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:40px">Sin reservas aún</td></tr>';
+    } else {
+      dashTbody.innerHTML = reservations.slice(-10).reverse().map(r => `
+        <tr>
+          <td style="font-size:11px; color:var(--gold)">${r.id}</td>
+          <td>${r.nombre} ${r.apellido}</td>
+          <td style="font-size:13px">${r.hotel}</td>
+          <td style="font-size:13px">${r.habitacion_id}</td>
+          <td style="font-size:13px">${r.fecha_ingreso}</td>
+          <td><span class="status-pill ${r.estado === 'confirmado' ? 'confirmed' : r.estado === 'cancelado' ? 'cancelled' : 'pending'}">${r.estado}</span></td>
+          <td>
+            <div class="admin-btn-group">
+              <button class="admin-btn secondary" style="font-size:11px; padding:5px 10px" onclick="confirmReserva('${r.id}')">Confirmar</button>
+              <button class="admin-btn danger" style="font-size:11px; padding:5px 10px" onclick="cancelReserva('${r.id}')">Cancelar</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  // Reservas full table
+  const resTbody = document.getElementById('reservasTbody');
+  if (resTbody) {
+    if (reservations.length === 0) {
+      resTbody.innerHTML = '<tr><td colspan="10" style="text-align:center; color:var(--muted); padding:40px">Sin reservas registradas</td></tr>';
+    } else {
+      resTbody.innerHTML = reservations.reverse().map(r => `
+        <tr>
+          <td style="font-size:11px; color:var(--gold)">${r.id}</td>
+          <td>${r.nombre} ${r.apellido}</td>
+          <td style="font-size:12px">${r.hotel}</td>
+          <td style="font-size:12px">${r.habitacion_id}</td>
+          <td style="font-size:13px">${r.fecha_ingreso}</td>
+          <td style="font-size:13px">${r.fecha_salida}</td>
+          <td style="font-size:13px">${r.cantidad_personas}</td>
+          <td style="color:var(--gold-light)">${r.adelanto || 0} Bs</td>
+          <td><span class="status-pill ${r.estado === 'confirmado' ? 'confirmed' : r.estado === 'cancelado' ? 'cancelled' : 'pending'}">${r.estado}</span></td>
+          <td>
+            <div class="admin-btn-group">
+              <button class="admin-btn secondary" style="font-size:11px; padding:5px 10px" onclick="confirmReserva('${r.id}')">✓</button>
+              <button class="admin-btn danger" style="font-size:11px; padding:5px 10px" onclick="cancelReserva('${r.id}')">✗</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+  }
+
+  // Clientes
+  const cTbody = document.getElementById('clientesTbody');
+  if (cTbody && reservations.length > 0) {
+    const unique = {};
+    reservations.forEach(r => { if (!unique[r.correo]) unique[r.correo] = { ...r, count: 1 }; else unique[r.correo].count++; });
+    cTbody.innerHTML = Object.values(unique).map(r => `
+      <tr>
+        <td>${r.nombre}</td>
+        <td>${r.apellido}</td>
+        <td>${r.correo}</td>
+        <td>${r.telefono || '-'}</td>
+        <td>${r.nacionalidad}</td>
+        <td>${r.count}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+function confirmReserva(id) {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+  const idx = reservations.findIndex(r => r.id === id);
+  if (idx !== -1) { reservations[idx].estado = 'confirmado'; localStorage.setItem('solymar_reservations', JSON.stringify(reservations)); loadReservations(); }
+}
+
+function cancelReserva(id) {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+  const idx = reservations.findIndex(r => r.id === id);
+  if (idx !== -1) { reservations[idx].estado = 'cancelado'; localStorage.setItem('solymar_reservations', JSON.stringify(reservations)); loadReservations(); }
+}
+
+// ── INGRESOS ──
+function renderIngresos() {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+  const hotels = ['Hostal La Kantuta', 'Hostal Venegas', 'Hostal Sonia', 'Hotel Lago Azul', 'Hostal Sol y Lago'];
+  const tbody = document.getElementById('ingresosTbody');
+  if (tbody) {
+    tbody.innerHTML = hotels.map(h => {
+      const hRes = reservations.filter(r => r.hotel === h);
+      const adelantos = hRes.reduce((s, r) => s + (parseFloat(r.adelanto) || 0), 0);
+      return `
+        <tr>
+          <td>${h}</td>
+          <td>${hRes.length}</td>
+          <td style="color:var(--gold-light)">${adelantos.toFixed(0)} Bs</td>
+          <td style="color:var(--green)">$${(adelantos * 3.5).toFixed(0)}</td>
+        </tr>
+      `;
+    }).join('');
+  }
+
+  const totalAdelantos = reservations.reduce((s,r) => s + (parseFloat(r.adelanto)||0), 0);
+  const confirmed = reservations.filter(r => r.estado === 'confirmado').length;
+  ['ing1','ing2','ing3','ing4'].forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (el) {
+      const vals = [
+        'Bs ' + totalAdelantos.toFixed(0),
+        'Bs ' + (totalAdelantos * 3.5).toFixed(0),
+        '' + confirmed,
+        'Bs ' + (reservations.length ? (totalAdelantos / reservations.length).toFixed(0) : 0)
+      ];
+      el.textContent = vals[i];
+    }
+  });
+}
+
+// ── HOTELS FORM ──
+// ── HOTELS DATA ──
+const DEFAULT_HOTELS = [
+  { id:'h1', nombre:'Hostal La Kantuta',  tipo:'Hostal',  direccion:'Plaza Sucre - Av. Jauregui, frente al Banco Unión, Copacabana, La Paz, Bolivia', telefono:'+591 68146165', whatsapp:'59168146165', email:'contacto@solymar.bo', precio:80, habitaciones:20, estado:'Activo',  descripcion:'Hostal familiar en el corazón de Copacabana. WiFi, TV Cable, Garaje, Baño Privado, Atención 24/7. NO incluye desayuno.', servicios:'WiFi, TV Cable, Baño Privado, Garaje, Atención 24/7', imagen:'../img/kantuta/hero.jpg'},
+  { id:'h2', nombre:'Hostal Venegas',     tipo:'Hostal',  direccion:'Nro. S/N Zona Garita entre Avenida 6 de Agosto y Bush, Copacabana, La Paz, Bolivia', telefono:'+591 67079158', whatsapp:'59167079158', email:'contacto@solymar.bo', precio:100, habitaciones:12, estado:'Activo',  descripcion:'Habitaciones amplias y luminosas. Cocina compartida, sala de TV, estacionamiento. Desayuno incluido.', servicios:'WiFi, TV Cable, Baño Privado, Cocina compartida, Estacionamiento, Desayuno', imagen:'../img/venegas/hero.jpg'},
+  { id:'h3', nombre:'Hostal Sonia',       tipo:'Hostal',  direccion:'Calle Murillo, entre Avenida Rosa Tejada N°256, Copacabana, La Paz, Bolivia',         telefono:'+591 68146165', whatsapp:'59168146165', email:'contacto@solymar.bo', precio:100, habitaciones:28, estado:'Activo',  descripcion:'Uno de los hostales más queridos de Copacabana. Vista al lago, ambiente cálido. Desayuno incluido.', servicios:'WiFi, TV Cable, Baño Privado, Vista al Lago, Desayuno, Calefacción', imagen:'../img/sonia/hero.jpg'},
+  { id:'h4', nombre:'Hotel Lago Azul',   tipo:'Hotel',   direccion:'Avenida Costanera No. 13, Copacabana, La Paz, Bolivia',                               telefono:'+591 68146165', whatsapp:'59168146165', email:'contacto@solymar.bo', precio:180, habitaciones:24, estado:'Activo',  descripcion:'Hotel boutique frente al Lago Titicaca. Restaurante, vista panorámica, calefacción central. Desayuno incluido.', servicios:'WiFi, TV Cable, Baño Privado, Restaurante, Vista al Lago, Calefacción, Estacionamiento, Desayuno', imagen:'../img/lago-azul/hero.jpg'},
+  { id:'h5', nombre:'Hostal Sol y Lago', tipo:'Hostal',  direccion:'Ruta Nacional 2, Copacabana, La Paz, Bolivia',                                        telefono:'+591 68146165', whatsapp:'59168146165', email:'contacto@solymar.bo', precio:100, habitaciones:12, estado:'Activo',  descripcion:'Cabañas con terrazas privadas a orillas del Lago Titicaca. Bar propio, ambiente relajado. Desayuno incluido.', servicios:'WiFi, TV Cable, Baño Privado, Terraza, Vista al Lago, Bar, Desayuno', imagen:'../img/sol-lago/hero.jpg'},
+];
+
+// Versión de datos — se incrementa cuando cambian DEFAULT_HOTELS o ROOMS_DEFAULT
+// Al detectar versión nueva, todos los navegadores cargan los datos actualizados.
+const DATA_VERSION = 'v7-2025';
+
+function getHotels() {
+  try {
+    if (localStorage.getItem('solymar_data_version') !== DATA_VERSION) {
+      localStorage.setItem('solymar_hotels', JSON.stringify(DEFAULT_HOTELS));
+      localStorage.setItem('solymar_rooms',  JSON.stringify(ROOMS_DEFAULT));
+      localStorage.setItem('solymar_data_version', DATA_VERSION);
+      return JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+    }
+    const saved = localStorage.getItem('solymar_hotels');
+    return saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+  } catch(e) {
+    return JSON.parse(JSON.stringify(DEFAULT_HOTELS));
+  }
+}
+function saveHotels(hotels) {
+  localStorage.setItem('solymar_hotels', JSON.stringify(hotels));
+  localStorage.setItem('solymar_data_version', DATA_VERSION);
+}
+
+function renderHotelsTable() {
+  const hotels = getHotels();
+  const rooms  = getRooms(); // para contar habitaciones reales por establecimiento
+  const tbody  = document.getElementById('hotelsTbody');
+  if (!tbody) return;
+  if (!hotels.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:32px">No hay establecimientos registrados</td></tr>';
+    return;
+  }
+  tbody.innerHTML = hotels.map(h => {
+    // Contar habitaciones reales registradas para este establecimiento
+    const totalHab  = rooms.filter(r => r.hotel === h.nombre).length;
+    const dispHab   = rooms.filter(r => r.hotel === h.nombre && r.status === 'Disponible').length;
+    const habDisplay = totalHab > 0
+      ? `<strong style="color:var(--gold-light)">${totalHab}</strong> <span style="font-size:11px;color:#22c55e">(${dispHab} disp.)</span>`
+      : `<strong>${h.habitaciones||0}</strong>`;
+    return `
+    <tr>
+      <td>
+        <div style="display:flex;align-items:center;gap:10px">
+          <img src="${h.imagen||''}" style="width:40px;height:40px;border-radius:6px;object-fit:cover;background:var(--dark-4)" onerror="this.style.display='none'">
+          <div>
+            <div style="font-weight:500;color:var(--white)">${h.nombre}</div>
+            <div style="font-size:11px;color:var(--muted)">${h.servicios||''}</div>
+          </div>
+        </div>
+      </td>
+      <td>${h.tipo}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${h.direccion||''}">${h.direccion||'—'}</td>
+      <td>${h.telefono||'—'}</td>
+      <td style="text-align:center">${habDisplay}</td>
+      <td><span class="status-pill ${h.estado==='Activo'?'confirmed':'pending'}">${h.estado}</span></td>
+      <td>
+        <div class="admin-btn-group">
+          <button class="admin-btn secondary" onclick="openEditHotel('${h.id}')">✏️ Editar</button>
+          <button class="admin-btn danger"    onclick="deleteHotel('${h.id}')">🗑 Eliminar</button>
+        </div>
+      </td>
+    </tr>`;
+  }).join('');
+}
+
+function toggleAddHotelForm() {
+  const f = document.getElementById('addHotelForm');
+  f.style.display = f.style.display === 'none' ? 'block' : 'none';
+}
+
+function addHotel() {
+  const name = document.getElementById('newHotelName').value.trim();
+  if (!name) { alert('Ingresa el nombre del establecimiento'); return; }
+  const hotels = getHotels();
+  hotels.push({
+    id:          'h' + Date.now(),
+    nombre:      name,
+    tipo:        document.getElementById('newHotelType').value,
+    direccion:   document.getElementById('newHotelAddress').value,
+    telefono:    document.getElementById('newHotelPhone').value,
+    whatsapp:    '',
+    email:       '',
+    precio:      0,
+    habitaciones:0,
+    estado:      'Activo',
+    descripcion: document.getElementById('newHotelDesc').value,
+    servicios:   '',
+    imagen:      ''
+  });
+  saveHotels(hotels);
+  renderHotelsTable();
+  toggleAddHotelForm();
+  // clear form
+  ['newHotelName','newHotelAddress','newHotelPhone','newHotelDesc'].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = '';
+  });
+}
+
+function openEditHotel(id) {
+  const hotels = getHotels();
+  const h = hotels.find(x => x.id === id);
+  if (!h) return;
+  document.getElementById('editHotelId').value       = h.id;
+  document.getElementById('editHotelName').value     = h.nombre;
+  document.getElementById('editHotelType').value     = h.tipo;
+  document.getElementById('editHotelAddress').value  = h.direccion || '';
+  document.getElementById('editHotelPhone').value    = h.telefono  || '';
+  document.getElementById('editHotelWhatsapp').value = h.whatsapp  || '';
+  document.getElementById('editHotelEmail').value    = h.email     || '';
+  document.getElementById('editHotelPrice').value    = h.precio    || '';
+  document.getElementById('editHotelStatus').value   = h.estado    || 'Activo';
+  document.getElementById('editHotelDesc').value     = h.descripcion || '';
+  document.getElementById('editHotelServices').value = h.servicios   || '';
+  document.getElementById('editHotelImage').value    = h.imagen      || '';
+  const overlay = document.getElementById('editHotelOverlay');
+  overlay.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeEditHotel() {
+  document.getElementById('editHotelOverlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+function saveEditHotel() {
+  const id   = document.getElementById('editHotelId').value;
+  const name = document.getElementById('editHotelName').value.trim();
+  if (!name) { alert('El nombre no puede estar vacío'); return; }
+  const hotels = getHotels();
+  const idx    = hotels.findIndex(h => h.id === id);
+  if (idx === -1) { alert('Establecimiento no encontrado'); return; }
+  hotels[idx] = {
+    ...hotels[idx],
+    nombre:      name,
+    tipo:        document.getElementById('editHotelType').value,
+    direccion:   document.getElementById('editHotelAddress').value,
+    telefono:    document.getElementById('editHotelPhone').value,
+    whatsapp:    document.getElementById('editHotelWhatsapp').value,
+    email:       document.getElementById('editHotelEmail').value,
+    precio:      parseFloat(document.getElementById('editHotelPrice').value) || 0,
+    estado:      document.getElementById('editHotelStatus').value,
+    descripcion: document.getElementById('editHotelDesc').value,
+    servicios:   document.getElementById('editHotelServices').value,
+    imagen:      document.getElementById('editHotelImage').value,
+  };
+  saveHotels(hotels);
+  renderHotelsTable();
+  closeEditHotel();
+  // Show toast
+  showToast('✅ Establecimiento actualizado correctamente');
+}
+
+function deleteHotel(id) {
+  const hotels = getHotels();
+  const h = hotels.find(x => x.id === id);
+  if (!h) return;
+  if (!confirm(`¿Eliminar "${h.nombre}"?\n\nEsta acción no se puede deshacer. Las reservas asociadas no serán eliminadas.`)) return;
+  saveHotels(hotels.filter(x => x.id !== id));
+  renderHotelsTable();
+  showToast('🗑 Establecimiento eliminado');
+}
+
+function showToast(msg) {
+  const t = document.createElement('div');
+  t.textContent = msg;
+  t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:var(--dark-3);border:1px solid rgba(184,151,58,0.4);color:var(--white);padding:12px 20px;border-radius:8px;font-size:14px;z-index:99999;box-shadow:0 8px 24px rgba(0,0,0,0.4);animation:slideIn .3s ease';
+  document.body.appendChild(t);
+  setTimeout(() => t.remove(), 3000);
+}
+
+// Close modal on overlay click
+document.addEventListener('DOMContentLoaded', () => {
+  renderHotelsTable();
+  document.getElementById('editHotelOverlay')?.addEventListener('click', e => {
+    if (e.target.id === 'editHotelOverlay') closeEditHotel();
+  });
+});
+
+// ── EXPORT CSV ──
+function exportReservas() {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+  if (!reservations.length) { alert('No hay reservas para exportar.\nRealiza una reserva de prueba primero.'); return; }
+
+  // UTF-8 BOM + semicolon separator for Excel/LibreOffice compatibility
+  const SEP = ';';
+  const BOM = '\uFEFF';
+
+  // Wrap field in quotes and escape internal quotes
+  const esc = v => '"' + String(v || '').replace(/"/g, '""') + '"';
+
+  const headers = [
+    'Código Reserva', 'Nombre', 'Apellido', 'Documento', 'Nacionalidad',
+    'Correo', 'Teléfono', 'WhatsApp',
+    'Hotel', 'Habitación', 'Cantidad Personas',
+    'Fecha Ingreso', 'Fecha Salida', 'Noches',
+    'Precio por Noche (Bs)', 'Total Estimado (Bs)', 'Adelanto (Bs)', 'Saldo Pendiente (Bs)',
+    'Estado', 'Observaciones', 'Fecha Reserva'
+  ];
+
+  const rows = reservations.map(r => {
+    const fechaIn  = r.fecha_ingreso ? new Date(r.fecha_ingreso) : null;
+    const fechaOut = r.fecha_salida  ? new Date(r.fecha_salida)  : null;
+    const noches   = (fechaIn && fechaOut) ? Math.round((fechaOut - fechaIn) / 86400000) : 0;
+    const precio   = parseFloat(r.precio_por_noche || 0);
+    const total    = noches * precio;
+    const adelanto = parseFloat(r.adelanto || 0);
+    const saldo    = total - adelanto;
+    const fechaRsv = r.fecha_creacion ? new Date(r.fecha_creacion).toLocaleDateString('es-BO') : '';
+
+    return [
+      r.id, r.guest_nombre || r.nombre, r.guest_apellido || r.apellido,
+      r.guest_documento || r.documento, r.guest_nacionalidad || r.nacionalidad,
+      r.guest_correo || r.correo, r.guest_telefono || r.telefono,
+      r.guest_whatsapp || r.whatsapp,
+      r.hotel, r.habitacion_id,
+      r.cantidad_personas,
+      r.fecha_ingreso, r.fecha_salida, noches,
+      precio.toFixed(0), total.toFixed(0), adelanto.toFixed(0), saldo.toFixed(0),
+      r.estado || 'pendiente', r.observaciones || '', fechaRsv
+    ].map(esc).join(SEP);
+  });
+
+  const csv = BOM + [headers.map(esc).join(SEP), ...rows].join('\r\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href     = url;
+  a.download = 'solymar_reservas_' + new Date().toISOString().split('T')[0] + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+}
+
+// ── OCUPACION CHART ──
+function renderOcupacionChart() {
+  const reservations = JSON.parse(localStorage.getItem('solymar_reservations') || '[]');
+  document.querySelectorAll('.ocupacion-item').forEach(item => {
+    const hotel = item.dataset.hotel;
+    const total = parseInt(item.dataset.total);
+    const hRes = reservations.filter(r => r.hotel === hotel).length;
+    const pct = Math.min(Math.round((hRes / total) * 100), 100);
+    item.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px">
+        <span style="font-size:13px; color:rgba(245,243,239,0.75)">${hotel}</span>
+        <span style="font-size:12px; color:var(--muted)">${hRes}/${total} reservas</span>
+      </div>
+      <div style="height:6px; background:rgba(255,255,255,0.06); border-radius:3px; overflow:hidden">
+        <div style="height:100%; width:${pct}%; background:linear-gradient(90deg,var(--gold-dark),var(--gold)); border-radius:3px; transition:width 1s ease"></div>
+      </div>
+    `;
+  });
+}
+
+// ── INIT ──
+loadReservations();
+renderRooms();
+renderOcupacionChart();
+setInterval(loadReservations, 5000);
+
+  // ── MENSAJES DE CONTACTO ──
+  function loadMessages() {
+    const msgs = JSON.parse(localStorage.getItem('solymar_messages') || '[]');
+    const container = document.getElementById('messagesContainer');
+    if (!container) return;
+    if (msgs.length === 0) {
+      container.innerHTML = '<p style="color:var(--muted);text-align:center;padding:40px">No hay mensajes aún. Los mensajes del formulario de contacto aparecerán aquí.</p>';
+      return;
+    }
+    const rows = msgs.slice().reverse().map((m, i) => `
+      <div style="background:var(--dark-3);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius-sm);padding:20px;margin-bottom:12px">
+        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap">
+          <div>
+            <div style="font-size:15px;font-weight:500;color:var(--white);margin-bottom:4px">${m.nombre || ''} ${m.apellido || ''}</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:8px">
+              📧 ${m.correo || '—'} &nbsp;·&nbsp; 📱 ${m.telefono || '—'} &nbsp;·&nbsp; 📅 ${m.fecha ? new Date(m.fecha).toLocaleDateString('es-BO') : '—'}
+            </div>
+            <div style="font-size:12px;color:var(--gold);margin-bottom:6px">Asunto: ${m.asunto || '—'} ${m.establecimiento ? '· ' + m.establecimiento : ''}</div>
+            <div style="font-size:14px;color:rgba(245,243,239,.75);line-height:1.6;max-width:600px">${m.mensaje || ''}</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-shrink:0">
+            ${m.whatsapp || m.telefono ? `<a href="https://wa.me/${(m.whatsapp||m.telefono).replace(/\D/g,'')}" target="_blank" style="padding:6px 12px;background:#25d366;color:white;border-radius:6px;font-size:12px;text-decoration:none">WhatsApp</a>` : ''}
+            <a href="mailto:${m.correo}" style="padding:6px 12px;background:rgba(184,151,58,.15);color:var(--gold);border-radius:6px;font-size:12px;text-decoration:none;border:1px solid rgba(184,151,58,.25)">Responder</a>
+            <button onclick="deleteMessage('${m.id}')" style="padding:6px 12px;background:rgba(239,68,68,.1);color:#f87171;border:1px solid rgba(239,68,68,.2);border-radius:6px;font-size:12px;cursor:pointer">✕</button>
+          </div>
+        </div>
+      </div>`).join('');
+    container.innerHTML = `<p style="font-size:13px;color:var(--muted);margin-bottom:16px">${msgs.length} mensaje(s) recibido(s)</p>` + rows;
+  }
+
+  function deleteMessage(id) {
+    if (!confirm('¿Eliminar este mensaje?')) return;
+    const msgs = JSON.parse(localStorage.getItem('solymar_messages') || '[]').filter(m => m.id !== id);
+    localStorage.setItem('solymar_messages', JSON.stringify(msgs));
+    loadMessages();
+  }
+
+  function clearMessages() {
+    if (!confirm('¿Eliminar TODOS los mensajes? Esta acción no se puede deshacer.')) return;
+    localStorage.removeItem('solymar_messages');
+    loadMessages();
+  }
+
+  // Load messages when that section is shown
+
+
+
+  /* ── LOGOUT ── */
+  function adminLogout() {
+    if (!confirm((typeof t==='function') ? t('admin_logout_confirm') : '¿Cerrar sesión?')) return;
+    sessionStorage.removeItem('solymar_admin_auth');
+    sessionStorage.removeItem('solymar_admin_user');
+    sessionStorage.removeItem('solymar_admin_ts');
+    window.location.replace('login.html');
+  }
+
+  /* ── SHOW LOGGED IN USER ── */
+  (function() {
+    const user = sessionStorage.getItem('solymar_admin_user') || 'SOLYMAR';
+    const el = document.getElementById('adminUserDisplay');
+    if (el) el.textContent = user;
+  })();
+
+</script>
+<script src="../js/i18n.js"></script>
+</body>
+</html>

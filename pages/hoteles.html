@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Establecimientos · Solymar Copacabana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.filters-bar {
+  background: var(--dark-2);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  padding: 20px 0;
+  position: sticky;
+  top: 80px;
+  z-index: 100;
+}
+.filters-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.filter-btn {
+  padding: 8px 18px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-family: var(--ff-body);
+  cursor: pointer;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.03);
+  color: var(--muted);
+  transition: all var(--transition);
+}
+.filter-btn:hover { color: var(--white); border-color: rgba(255,255,255,0.25); }
+.filter-btn.active { background: rgba(184,151,58,0.15); border-color: rgba(184,151,58,0.45); color: var(--gold-light); }
+.filter-label { font-size: 12px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; }
+.results-count { margin-left: auto; font-size: 13px; color: var(--muted); }
+.properties-section { padding: 56px 0 80px; }
+.property-card { background: var(--dark-2); border: 1px solid rgba(255,255,255,0.06); border-radius: var(--radius); overflow: hidden; transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
+.property-card:hover { transform: translateY(-4px); box-shadow: 0 20px 50px rgba(0,0,0,0.4); border-color: rgba(184,151,58,0.2); }
+.card-img-wrap { position: relative; height: 220px; overflow: hidden; }
+.card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+.property-card:hover .card-img { transform: scale(1.05); }
+.card-badge { position: absolute; top: 12px; left: 12px; padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 500; background: rgba(13,13,13,0.85); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,0.1); color: var(--light); }
+.card-badge.popular { background: rgba(184,151,58,0.85); border-color: var(--gold); color: var(--dark); }
+.card-badge.hotel { background: rgba(59,130,246,0.85); border-color: rgba(59,130,246,0.5); color: white; }
+.card-rating { position: absolute; top: 12px; right: 12px; display: flex; align-items: center; gap: 5px; background: rgba(13,13,13,0.85); backdrop-filter: blur(8px); padding: 4px 10px; border-radius: 100px; font-size: 13px; font-weight: 500; color: var(--white); }
+.card-body { padding: 20px; }
+.card-location { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); margin-bottom: 8px; }
+.card-title { font-family: var(--ff-display); font-size: 22px; font-weight: 400; color: var(--white); margin-bottom: 8px; }
+.card-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 14px; }
+.card-amenities { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.amenity { font-size: 11px; padding: 3px 10px; border-radius: 100px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.07); color: rgba(245,243,239,0.55); display: flex; align-items: center; gap: 4px; }
+.card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.06); }
+.card-price .price-from { font-size: 11px; color: var(--muted); display: block; }
+.card-price .price-num { font-family: var(--ff-display); font-size: 28px; font-weight: 300; color: var(--gold-light); }
+.card-price .price-per { font-size: 12px; color: var(--muted); }
+.card-btn { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--gold-dark), var(--gold)); color: var(--white); padding: 10px 18px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; transition: opacity var(--transition), transform var(--transition); }
+.card-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+.page-header { padding: 56px 0 40px; text-align: center; }
+.page-header h1 { font-family: var(--ff-display); font-size: clamp(36px, 5vw, 56px); font-weight: 300; color: var(--white); margin-bottom: 12px; }
+.page-header p { font-size: 16px; color: var(--muted); max-width: 500px; margin: 0 auto; }
+</style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-brand">
+      <img src="../img/general/logo.png" alt="Solymar" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-mark logo-mark-fallback" style="display:none">S</div>
+      <div class="logo-text"><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html"          class="nav-link" data-i18n="nav_inicio">Inicio</a></li>
+      <li><a href="hoteles.html"           class="nav-link" data-i18n="nav_establecimientos">Establecimientos</a></li>
+      <li><a href="nosotros.html"          class="nav-link" data-i18n="nav_nosotros">Nosotros</a></li>
+      <li><a href="contacto.html"          class="nav-link" data-i18n="nav_contacto">Contacto</a></li>
+      <li><a href="../admin/index.html"    class="nav-link nav-admin" data-i18n="nav_admin">Panel Admin</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div style="padding-top:80px; background:var(--dark)">
+  <div class="page-header">
+    <span class="section-tag" data-i18n="hoteles_tag">Copacabana, Bolivia</span>
+    <h1 data-i18n="hoteles_title">Nuestros Establecimientos</h1>
+    <p data-i18n="hoteles_sub">5 propiedades verificadas a orillas del Lago Titicaca</p>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="filters-bar">
+    <div class="container">
+      <div class="filters-inner">
+        <span class="filter-label" data-i18n="filter_label">Filtrar:</span>
+        <button class="filter-btn active" data-filter="all" data-i18n="hoteles_todos" data-i18n="filter_todos">Todos</button>
+        <button class="filter-btn" data-filter="hostal" data-i18n="hoteles_hostales" data-i18n="filter_hostales">Hostales</button>
+        <button class="filter-btn" data-filter="hotel" data-i18n="hoteles_hoteles" data-i18n="filter_hoteles">Hoteles</button>
+        <button class="filter-btn" data-filter="lago" data-i18n="hoteles_lago" data-i18n="filter_lago">Con vista al lago</button>
+        <button class="filter-btn" data-filter="economico">Económico (&lt;200 Bs)</button>
+        <span class="results-count" id="resultsCount">5 establecimientos</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GRID DE ESTABLECIMIENTOS -->
+<section class="properties-section">
+  <div class="container">
+    <div class="properties-grid" id="propertiesGrid">
+
+      <!-- HOSTAL LA KANTUTA -->
+      <article class="property-card reveal-up" data-type="hostal" data-precio="45" data-lago="false">
+        <div class="card-img-wrap">
+          <img src="../img/kantuta/hero.jpg" alt="Hostal La Kantuta" class="card-img" loading="lazy">
+          <div class="card-badge" data-i18n="det_hostal">Hostal</div>
+          <div class="card-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.7 · <span style="color:var(--muted);font-size:12px">48 reseñas</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Plaza Sucre, frente al Banco Unión</div>
+          <h3 class="card-title">Hostal La Kantuta</h3>
+          <p class="card-desc">Ubicado en el corazón de Copacabana. Ambiente familiar, atención 24/7, garaje propio y habitaciones con baño privado a pasos de la plaza principal.</p>
+          <div class="card-amenities">
+            <span class="amenity"><span data-i18n="wifi">WiFi</span><span class="amenity">TV Cable</span><span class="amenity">Baño privado</span><span class="amenity">Garaje</span><span class="amenity">24/7</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">160 Bs</span><span class="price-per">/noche</span></div>
+            <a href="kantuta.html" class="card-btn" data-i18n="card_ver_hab">Ver habitaciones →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- HOSTAL VENEGAS -->
+      <article class="property-card reveal-up" style="animation-delay:.08s" data-type="hostal" data-precio="35" data-lago="false">
+        <div class="card-img-wrap">
+          <img src="../img/venegas/hero.jpg" alt="Hostal Venegas" class="card-img" loading="lazy">
+          <div class="card-badge">Hostal</div>
+          <div class="card-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.5 · <span style="color:var(--muted);font-size:12px">62 reseñas</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Copacabana, La Paz</div>
+          <h3 class="card-title">Hostal Venegas</h3>
+          <p class="card-desc">Habitaciones amplias y soleadas. Cocina compartida, sala de televisión, estacionamiento privado y seguridad para objetos personales.</p>
+          <div class="card-amenities">
+            <span class="amenity">WiFi</span><span class="amenity">TV Cable</span><span class="amenity"><span data-i18n="cocina">Cocina</span><span class="amenity"><span data-i18n="parking">Parking</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">200 Bs</span><span class="price-per">/noche</span></div>
+            <a href="venegas.html" class="card-btn">Ver habitaciones →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- HOSTAL SONIA -->
+      <article class="property-card reveal-up" style="animation-delay:.16s" data-type="hostal" data-precio="40" data-lago="true">
+        <div class="card-img-wrap">
+          <img src="../img/sonia/hero.jpg" alt="Hostal Sonia" class="card-img" loading="lazy">
+          <div class="card-badge popular">⭐ Popular</div>
+          <div class="card-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.8 · <span style="color:var(--muted);font-size:12px">95 reseñas</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Calle 6 de Agosto, Copacabana</div>
+          <h3 class="card-title">Hostal Sonia</h3>
+          <p class="card-desc">El más valorado de Copacabana. Ambiente cálido, habitaciones con vista al lago y ubicación privilegiada. 95 huéspedes satisfechos lo avalan.</p>
+          <div class="card-amenities">
+            <span class="amenity">WiFi</span><span class="amenity"><span data-i18n="vista_lago">Vista al lago</span><span class="amenity">Baño privado</span><span class="amenity">Desayuno</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">200 Bs</span><span class="price-per">/noche</span></div>
+            <a href="sonia.html" class="card-btn">Ver habitaciones →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- HOTEL LAGO AZUL -->
+      <article class="property-card reveal-up" style="animation-delay:.24s" data-type="hotel" data-precio="65" data-lago="true">
+        <div class="card-img-wrap">
+          <img src="../img/lago-azul/hero.jpg" alt="Hotel Lago Azul" class="card-img" loading="lazy">
+          <div class="card-badge hotel" data-i18n="det_hotel">🏨 Hotel</div>
+          <div class="card-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.6 · <span style="color:var(--muted);font-size:12px">74 reseñas</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Av. Costanera, frente al lago</div>
+          <h3 class="card-title">Hotel Lago Azul</h3>
+          <p class="card-desc">Hotel boutique frente al Lago Titicaca. Vista panorámica al lago más alto del mundo, restaurante propio, calefacción central y servicios completos.</p>
+          <div class="card-amenities">
+            <span class="amenity">Vista al lago</span><span class="amenity"><span data-i18n="restaurante">Restaurante</span><span class="amenity">WiFi</span><span class="amenity"><span data-i18n="calefaccion">Calefacción</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">360 Bs</span><span class="price-per">/noche</span></div>
+            <a href="lago-azul.html" class="card-btn">Ver habitaciones →</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- HOSTAL SOL Y LAGO -->
+      <article class="property-card reveal-up" style="animation-delay:.32s" data-type="hostal" data-precio="38" data-lago="true">
+        <div class="card-img-wrap">
+          <img src="../img/sol-lago/hero.jpg" alt="Hostal Sol y Lago" class="card-img" loading="lazy">
+          <div class="card-badge">Hostal</div>
+          <div class="card-rating">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            4.4 · <span style="color:var(--muted);font-size:12px">38 reseñas</span>
+          </div>
+        </div>
+        <div class="card-body">
+          <div class="card-location"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Orillas del Lago Titicaca</div>
+          <h3 class="card-title">Hostal Sol y Lago</h3>
+          <p class="card-desc">Terrazas privadas y vistas espectaculares al Lago Titicaca. Ideal para viajeros que buscan tranquilidad y contacto con la naturaleza andina.</p>
+          <div class="card-amenities">
+            <span class="amenity"><span data-i18n="terraza">Terraza</span><span class="amenity">Vista al lago</span><span class="amenity">WiFi</span><span class="amenity"><span data-i18n="bar">Bar</span>
+          </div>
+          <div class="card-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">200 Bs</span><span class="price-per">/noche</span></div>
+            <a href="sol-lago.html" class="card-btn">Ver habitaciones →</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <!-- EMPTY STATE -->
+    <div id="emptyState" style="display:none; text-align:center; padding:80px 20px">
+      <div style="font-size:48px; margin-bottom:16px">🔍</div>
+      <h3 style="font-family:var(--ff-display); font-size:24px; color:var(--white); margin-bottom:8px">Sin resultados</h3>
+      <p style="color:var(--muted)">Ningún establecimiento coincide con ese filtro. <a href="#" onclick="resetFilters()" style="color:var(--gold)">Ver todos</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:60px 0; background:var(--dark-2); border-top:1px solid rgba(255,255,255,0.05)">
+  <div class="container" style="text-align:center">
+    <h2 style="font-family:var(--ff-display); font-size:36px; font-weight:300; color:var(--white); margin-bottom:12px" data-i18n="hoteles_cta_h">¿No encuentras lo que buscas?</h2>
+    <p style="color:var(--muted); margin-bottom:28px">Contáctanos y te ayudamos a encontrar el hospedaje perfecto en Copacabana</p>
+    <a href="https://wa.me/59168146165?text=Hola%20Solymar,%20necesito%20ayuda%20para%20encontrar%20hospedaje%20en%20Copacabana" target="_blank" class="btn-primary" style="display:inline-flex; align-items:center; gap:10px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Consultar por WhatsApp
+    </a>
+  </div>
+</section>
+
+
+<!-- MAPA GENERAL — TODOS LOS ESTABLECIMIENTOS -->
+<section style="padding:60px 0; background:var(--dark-1); border-top:1px solid rgba(255,255,255,0.05)">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; margin-bottom:40px">
+      <span class="section-tag">Copacabana, Bolivia</span>
+      <h2 style="font-family:var(--ff-display); font-size:36px; font-weight:300; color:var(--white)">Nuestros Establecimientos en el Mapa</h2>
+      <p style="font-size:15px; color:var(--muted); margin-top:8px">Todos ubicados en Copacabana, a orillas del Lago Titicaca</p>
+    </div>
+
+    <!-- MAPA COPACABANA COMPLETO -->
+    <div style="border-radius:var(--radius); overflow:hidden; border:1px solid rgba(184,151,58,0.2); margin-bottom:32px">
+      <iframe
+        src="https://maps.google.com/maps?q=Copacabana+Bolivia+Lago+Titicaca&t=&z=15&ie=UTF8&iwloc=&output=embed"
+        width="100%" height="480" style="border:0; display:block; filter:grayscale(15%) contrast(1.05)"
+        allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+        title="Copacabana Bolivia — Solymar Establecimientos">
+      </iframe>
+    </div>
+
+    <!-- PINS DE CADA ESTABLECIMIENTO -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:12px">
+
+      <a href="kantuta.html"
+         style="display:flex; align-items:center; gap:12px; background:var(--dark-2); border:1px solid rgba(184,151,58,0.15); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; transition:border-color .2s"
+         onmouseover="this.style.borderColor='rgba(184,151,58,0.5)'"
+         onmouseout="this.style.borderColor='rgba(184,151,58,0.15)'">
+        <div style="width:10px; height:10px; border-radius:50%; background:#b8973a; flex-shrink:0; box-shadow:0 0 8px rgba(184,151,58,0.6)"></div>
+        <div>
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin:0">Hostal La Kantuta</p>
+          <p style="font-size:11px; color:var(--muted); margin:2px 0 0">Plaza Sucre · 20 hab.</p>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </a>
+
+      <a href="venegas.html"
+         style="display:flex; align-items:center; gap:12px; background:var(--dark-2); border:1px solid rgba(184,151,58,0.15); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; transition:border-color .2s"
+         onmouseover="this.style.borderColor='rgba(184,151,58,0.5)'"
+         onmouseout="this.style.borderColor='rgba(184,151,58,0.15)'">
+        <div style="width:10px; height:10px; border-radius:50%; background:#b8973a; flex-shrink:0; box-shadow:0 0 8px rgba(184,151,58,0.6)"></div>
+        <div>
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin:0">Hostal Venegas</p>
+          <p style="font-size:11px; color:var(--muted); margin:2px 0 0">Zona Garita · 12 hab.</p>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </a>
+
+      <a href="sonia.html"
+         style="display:flex; align-items:center; gap:12px; background:var(--dark-2); border:1px solid rgba(184,151,58,0.15); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; transition:border-color .2s"
+         onmouseover="this.style.borderColor='rgba(184,151,58,0.5)'"
+         onmouseout="this.style.borderColor='rgba(184,151,58,0.15)'">
+        <div style="width:10px; height:10px; border-radius:50%; background:#b8973a; flex-shrink:0; box-shadow:0 0 8px rgba(184,151,58,0.6)"></div>
+        <div>
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin:0">Hostal Sonia</p>
+          <p style="font-size:11px; color:var(--muted); margin:2px 0 0">Calle Murillo · 28 hab.</p>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </a>
+
+      <a href="lago-azul.html"
+         style="display:flex; align-items:center; gap:12px; background:var(--dark-2); border:1px solid rgba(184,151,58,0.15); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; transition:border-color .2s"
+         onmouseover="this.style.borderColor='rgba(184,151,58,0.5)'"
+         onmouseout="this.style.borderColor='rgba(184,151,58,0.15)'">
+        <div style="width:10px; height:10px; border-radius:50%; background:#b8973a; flex-shrink:0; box-shadow:0 0 8px rgba(184,151,58,0.6)"></div>
+        <div>
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin:0">Hotel Lago Azul</p>
+          <p style="font-size:11px; color:var(--muted); margin:2px 0 0">Av. Costanera · 24 hab.</p>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </a>
+
+      <a href="sol-lago.html"
+         style="display:flex; align-items:center; gap:12px; background:var(--dark-2); border:1px solid rgba(184,151,58,0.15); border-radius:var(--radius-sm); padding:14px 16px; text-decoration:none; transition:border-color .2s"
+         onmouseover="this.style.borderColor='rgba(184,151,58,0.5)'"
+         onmouseout="this.style.borderColor='rgba(184,151,58,0.15)'">
+        <div style="width:10px; height:10px; border-radius:50%; background:#b8973a; flex-shrink:0; box-shadow:0 0 8px rgba(184,151,58,0.6)"></div>
+        <div>
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin:0">Hostal Sol y Lago</p>
+          <p style="font-size:11px; color:var(--muted); margin:2px 0 0">Ruta Nacional 2 · 12 cab.</p>
+        </div>
+        <svg style="margin-left:auto; flex-shrink:0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><polyline points="9,18 15,12 9,6"/></svg>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-top"><div class="container"><div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="../img/general/logo.png" alt="Solymar" class="logo-img footer-logo-img" onerror="this.style.display='none'">
+        <div><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+      </div>
+      <p data-i18n="footer_desc">Conectamos viajeros con los mejores hospedajes de Copacabana, Bolivia.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61590263412489" target="_blank" class="social-link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://wa.me/59168146165" target="_blank" class="social-link" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://www.tiktok.com/@hotelessolymar" target="_blank" class="social-link" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+        <a href="https://t.me/68146165" target="_blank" class="social-link" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4 data-i18n="footer_h_estab">Establecimientos</h4><ul><li><a href="kantuta.html">Hostal La Kantuta</a></li><li><a href="venegas.html">Hostal Venegas</a></li><li><a href="sonia.html">Hostal Sonia</a></li><li><a href="lago-azul.html">Hotel Lago Azul</a></li><li><a href="sol-lago.html">Hostal Sol y Lago</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer_h_solymar">Solymar</h4><ul><li><a href="nosotros.html" data-i18n="footer_nosotros">Sobre nosotros</a></li><li><a href="hoteles.html" data-i18n="footer_todos">Todos los establecimientos</a></li><li><a href="contacto.html" data-i18n="footer_contacto">Contacto</a></li><li><a href="../admin/index.html" data-i18n="footer_admin">Panel Admin</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer_h_contacto">Contacto</h4><ul class="footer-contact"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="footer_ubi">Copacabana, La Paz, Bolivia</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contacto@solymar.bo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.19 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+591 68146165</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg><span data-i18n="footer_horario">Atención: 7:00 AM – 10:00 PM</span></li></ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><p data-i18n="footer_copy">© 2025 Solymar · Plataforma Turística de Copacabana, Bolivia · Todos los derechos reservados</p></div></div>
+</footer>
+
+<a href="https://wa.me/59168146165" target="_blank" class="whatsapp-float" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/main.js"></script>
+<script>
+// FILTER LOGIC
+const filterBtns = document.querySelectorAll('.filter-btn');
+const cards = document.querySelectorAll('.property-card');
+const resultsCount = document.getElementById('resultsCount');
+const emptyState = document.getElementById('emptyState');
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const filter = btn.dataset.filter;
+    let visible = 0;
+    cards.forEach(card => {
+      let show = false;
+      if (filter === 'all') show = true;
+      else if (filter === 'hostal' && card.dataset.type === 'hostal') show = true;
+      else if (filter === 'hotel' && card.dataset.type === 'hotel') show = true;
+      else if (filter === 'lago' && card.dataset.lago === 'true') show = true;
+      else if (filter === 'economico' && parseInt(card.dataset.precio) < 40) show = true;
+      card.style.display = show ? '' : 'none';
+      if (show) visible++;
+    });
+    resultsCount.textContent = visible + ' establecimiento' + (visible !== 1 ? 's' : '');
+    emptyState.style.display = visible === 0 ? 'block' : 'none';
+  });
+});
+
+function resetFilters() {
+  filterBtns[0].click();
+}
+</script>
+</body>
+</html>

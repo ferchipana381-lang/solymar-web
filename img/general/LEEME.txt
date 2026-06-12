@@ -1,0 +1,6 @@
+IMÁGENES GENERALES — Solymar
+==============================
+hero-inicio.jpg  → Foto de fondo de la página de inicio (la de Copacabana)
+                   Tamaño recomendado: 1920x1080px
+nosotros.jpg     → Foto para la página "Nosotros"
+logo.png         → Logo de Solymar (fondo transparente recomendado)

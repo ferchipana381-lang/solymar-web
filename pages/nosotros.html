@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nosotros · Solymar Copacabana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+<style>
+.about-hero { position:relative; height:420px; display:flex; align-items:center; justify-content:center; text-align:center; overflow:hidden; margin-top:80px; }
+.about-hero img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.about-hero-overlay { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(13,13,13,.5), rgba(13,13,13,.75)); }
+.about-hero-content { position:relative; z-index:2; padding:0 24px; }
+.about-hero h1 { font-family:var(--ff-display); font-size:clamp(42px,6vw,72px); font-weight:300; color:var(--white); margin-bottom:12px; }
+.about-hero p { font-size:18px; color:rgba(245,243,239,.7); font-weight:300; }
+.about-section { padding:80px 0; }
+.about-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; }
+.about-grid.reverse { direction:rtl; }
+.about-grid.reverse > * { direction:ltr; }
+.about-text .section-tag { margin-bottom:16px; display:block; }
+.about-text h2 { font-family:var(--ff-display); font-size:clamp(32px,4vw,48px); font-weight:300; color:var(--white); margin-bottom:20px; line-height:1.15; }
+.about-text p { font-size:15px; color:rgba(245,243,239,.7); line-height:1.75; margin-bottom:16px; }
+.about-img { border-radius:var(--radius); overflow:hidden; height:400px; }
+.about-img img { width:100%; height:100%; object-fit:cover; }
+.values-section { padding:80px 0; background:var(--dark-2); }
+.values-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:24px; margin-top:48px; }
+.value-card { background:var(--dark-3); border:1px solid rgba(255,255,255,.06); border-radius:var(--radius); padding:28px; transition:border-color var(--transition), transform var(--transition); }
+.value-card:hover { border-color:rgba(184,151,58,.25); transform:translateY(-3px); }
+.value-icon { width:48px; height:48px; border-radius:50%; background:rgba(184,151,58,.1); border:1px solid rgba(184,151,58,.2); display:flex; align-items:center; justify-content:center; color:var(--gold); margin-bottom:16px; }
+.value-card h3 { font-family:var(--ff-display); font-size:20px; font-weight:400; color:var(--white); margin-bottom:10px; }
+.value-card p { font-size:13px; color:var(--muted); line-height:1.65; }
+.team-section { padding:80px 0; }
+.stats-banner { background:linear-gradient(135deg,rgba(184,151,58,.08),rgba(184,151,58,.03)); border:1px solid rgba(184,151,58,.15); border-radius:var(--radius); padding:48px; display:grid; grid-template-columns:repeat(4,1fr); gap:32px; text-align:center; margin:60px 0; }
+.stat-item .stat-big { font-family:var(--ff-display); font-size:52px; font-weight:300; color:var(--gold-light); line-height:1; }
+.stat-item .stat-label { font-size:13px; color:var(--muted); margin-top:6px; letter-spacing:.04em; }
+.timeline { position:relative; padding-left:32px; }
+.timeline::before { content:''; position:absolute; left:8px; top:0; bottom:0; width:1px; background:rgba(184,151,58,.2); }
+.timeline-item { position:relative; margin-bottom:32px; }
+.timeline-item::before { content:''; position:absolute; left:-28px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--gold); border:2px solid var(--dark); }
+.timeline-year { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--gold); margin-bottom:4px; }
+.timeline-title { font-family:var(--ff-display); font-size:18px; color:var(--white); margin-bottom:6px; }
+.timeline-desc { font-size:13px; color:var(--muted); line-height:1.6; }
+@media(max-width:768px){.about-grid{grid-template-columns:1fr;gap:40px}.about-grid.reverse{direction:ltr}.stats-banner{grid-template-columns:1fr 1fr;gap:24px}}
+</style>
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-brand">
+      <img src="../img/general/logo.png" alt="Solymar" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-mark logo-mark-fallback" style="display:none">S</div>
+      <div class="logo-text"><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html"          class="nav-link" data-i18n="nav_inicio">Inicio</a></li>
+      <li><a href="hoteles.html"           class="nav-link" data-i18n="nav_establecimientos">Establecimientos</a></li>
+      <li><a href="nosotros.html"          class="nav-link" data-i18n="nav_nosotros">Nosotros</a></li>
+      <li><a href="contacto.html"          class="nav-link" data-i18n="nav_contacto">Contacto</a></li>
+      <li><a href="../admin/index.html"    class="nav-link nav-admin" data-i18n="nav_admin">Panel Admin</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <img src="../img/general/nosotros.jpg" alt="Copacabana Bolivia">
+  <div class="about-hero-overlay"></div>
+  <div class="about-hero-content">
+    <span class="section-tag" style="margin-bottom:16px;display:inline-block" data-i18n="nos_badge">Nuestra historia</span>
+    <h1 data-i18n="nos_h1">Somos Solymar</h1>
+    <p>La plataforma turística que conecta viajeros<br>con lo mejor de Copacabana, Bolivia</p>
+  </div>
+</div>
+
+<!-- MISIÓN -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text reveal-up">
+        <span class="section-tag" data-i18n="nos_mision_tag">Nuestra misión</span>
+        <h2 data-i18n="nos_mision_h">Hacer que Copacabana sea más fácil de descubrir</h2>
+        <p>Solymar nació de la convicción de que Copacabana, una de las joyas más hermosas de Bolivia, merecía una plataforma turística moderna, confiable y completamente enfocada en el viajero.</p>
+        <p>Nuestra misión es simple: conectar a quienes viajan al Lago Titicaca con los mejores hospedajes locales, garantizando una experiencia de reserva segura, transparente y sin complicaciones.</p>
+        <p>Trabajamos directamente con los establecimientos de la zona, construyendo relaciones de confianza que benefician tanto a los viajeros como a los emprendimientos locales de Copacabana.</p>
+      </div>
+      <div class="about-img reveal-up" style="animation-delay:.15s">
+        <img src="../img/general/calvario.png" alt="Copacabana Bolivia Lago Titicaca">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="container">
+  <div class="stats-banner reveal">
+    <div class="stat-item"><div class="stat-big">5</div><div class="stat-label" data-i18n="nos_stat1">Establecimientos verificados</div></div>
+    <div class="stat-item"><div class="stat-big">35+</div><div class="stat-label" data-i18n="nos_stat2">Habitaciones disponibles</div></div>
+    <div class="stat-item"><div class="stat-big">317</div><div class="stat-label" data-i18n="nos_stat3">Reseñas positivas</div></div>
+    <div class="stat-item"><div class="stat-big">100%</div><div class="stat-label" data-i18n="nos_stat4">Confirmación garantizada</div></div>
+  </div>
+</div>
+
+<!-- VISIÓN -->
+<section class="about-section" style="padding-top:0">
+  <div class="container">
+    <div class="about-grid reverse">
+      <div class="about-text reveal-up">
+        <span class="section-tag" data-i18n="nos_vision_tag">Nuestra visión</span>
+        <h2 data-i18n="nos_vision_h">Ser el referente del turismo en el altiplano boliviano</h2>
+        <p>Comenzamos en Copacabana porque creemos que el turismo de calidad debe llegar a todos los rincones de Bolivia. Nuestra visión es expandirnos progresivamente hacia otros destinos del país, siempre manteniendo los estándares de calidad y confianza que nos definen.</p>
+        <p>En el futuro cercano, Solymar crecerá para incluir guías turísticos certificados, paquetes de experiencias, tours por la Isla del Sol e Isla de la Luna, y servicios complementarios que enriquezcan cada visita.</p>
+        <div style="margin-top:32px">
+          <a href="hoteles.html" class="btn-primary" style="display:inline-flex; align-items:center; gap:8px; text-decoration:none" data-i18n="nos_vision_btn">Explorar establecimientos →</a>
+        </div>
+      </div>
+      <div class="about-img reveal-up" style="animation-delay:.15s">
+        <img src="../img/general/playa.jpg" alt="Isla del Sol Bolivia">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALORES -->
+<section class="values-section">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:center; max-width:520px; margin:0 auto">
+      <span class="section-tag" data-i18n="nos_valores_tag">Lo que nos define</span>
+      <h2 style="font-family:var(--ff-display); font-size:clamp(32px,4vw,44px); font-weight:300; color:var(--white); margin:12px 0" data-i18n="nos_valores_h">Nuestros valores</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card reveal-up">
+        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></div>
+        <h3 data-i18n="val_conf_title">Confianza</h3>
+        <p>Cada establecimiento en nuestra plataforma es verificado personalmente. Garantizamos que lo que ves es exactamente lo que recibirás.</p>
+      </div>
+      <div class="value-card reveal-up" style="animation-delay:.08s">
+        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
+        <h3 data-i18n="val_trans_title">Transparencia</h3>
+        <p>Sin cargos ocultos, sin letras pequeñas. Los precios que mostramos son los precios reales. Creemos en una relación honesta con cada viajero.</p>
+      </div>
+      <div class="value-card reveal-up" style="animation-delay:.16s">
+        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg></div>
+        <h3 data-i18n="val_com_title">Comunidad local</h3>
+        <p>Trabajamos con emprendimientos locales de Copacabana. Cada reserva que realizas contribuye directamente a la economía de las familias bolivianas.</p>
+      </div>
+      <div class="value-card reveal-up" style="animation-delay:.24s">
+        <div class="value-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3 data-i18n="val_ate_title">Atención real</h3>
+        <p>Detrás de Solymar hay personas reales disponibles por WhatsApp, siempre listas para ayudarte antes, durante y después de tu estadía.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIMELINE / HISTORIA -->
+<section class="team-section">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:start">
+      <div class="reveal-up">
+        <span class="section-tag">Nuestra historia</span>
+        <h2 style="font-family:var(--ff-display); font-size:clamp(30px,3.5vw,42px); font-weight:300; color:var(--white); margin:12px 0 32px" data-i18n="nos_historia_h">El camino de Solymar</h2>
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-year">2024 · Inicio</div>
+            <div class="timeline-title">La idea nace en Copacabana</div>
+            <div class="timeline-desc">Identificamos la necesidad de una plataforma local que conectara a turistas con los hostales y hoteles de Copacabana de manera simple y confiable.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2025 · Construcción</div>
+            <div class="timeline-title">Primeros establecimientos asociados</div>
+            <div class="timeline-desc">Establecemos alianzas con los primeros 5 establecimientos verificados: La Kantuta, Venegas, Sonia, Lago Azul y Sol y Lago.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2025 · Lanzamiento</div>
+            <div class="timeline-title">Solymar abre sus puertas al mundo</div>
+            <div class="timeline-desc">Lanzamos la plataforma con sistema de reservas en línea, confirmación inmediata y atención por WhatsApp las 24 horas.</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-year">2026 · Visión</div>
+            <div class="timeline-title">Expansión a más destinos bolivianos</div>
+            <div class="timeline-desc">Planes para incorporar nuevos destinos: Isla del Sol, Tiwanaku, La Paz y otras joyas del turismo boliviano.</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal-up" style="animation-delay:.15s">
+        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Lago Titicaca" style="border-radius:var(--radius); width:100%; height:320px; object-fit:cover; margin-bottom:24px">
+        <div style="background:var(--dark-2); border:1px solid rgba(184,151,58,.15); border-radius:var(--radius); padding:28px">
+          <p style="font-family:var(--ff-display); font-size:22px; font-weight:300; color:var(--white); line-height:1.45; margin-bottom:16px; font-style:italic">"Copacabana es uno de los lugares más hermosos y espirituales del mundo. Merece ser descubierto por el viajero moderno con todas las comodidades."</p>
+          <div style="display:flex; align-items:center; gap:12px">
+            <div style="width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,var(--gold-dark),var(--gold)); display:flex; align-items:center; justify-content:center; font-family:var(--ff-display); font-size:18px; font-weight:600; color:var(--dark)">S</div>
+            <div><div style="font-size:14px; font-weight:500; color:var(--white)">Equipo Solymar</div><div style="font-size:12px; color:var(--muted)">Copacabana, Bolivia</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section style="padding:80px 0; background:var(--dark-2); border-top:1px solid rgba(255,255,255,.05)">
+  <div class="container" style="text-align:center">
+    <span class="section-tag" data-i18n="nos_cta_tag">¿Tienes un establecimiento?</span>
+    <h2 style="font-family:var(--ff-display); font-size:clamp(32px,4vw,48px); font-weight:300; color:var(--white); margin:16px 0 12px" data-i18n="nos_cta_h">Únete a la plataforma Solymar</h2>
+    <p style="color:var(--muted); font-size:15px; max-width:520px; margin:0 auto 32px">Si tienes un hotel, hostal o servicio turístico en Copacabana, contáctanos. Juntos llegaremos a más viajeros del mundo.</p>
+    <div style="display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap">
+      <a href="contacto.html" class="btn-primary" data-i18n="nos_cta_btn">Contactar a Solymar</a>
+      <a href="https://wa.me/59168146165?text=Hola%20Solymar,%20tengo%20un%20establecimiento%20y%20quiero%20unirme%20a%20la%20plataforma" target="_blank" style="display:inline-flex; align-items:center; gap:8px; padding:14px 24px; border-radius:var(--radius-sm); background:#25d366; color:white; font-size:15px; font-weight:500">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Escribirnos por WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-top"><div class="container"><div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="../img/general/logo.png" alt="Solymar" class="logo-img footer-logo-img" onerror="this.style.display='none'">
+        <div><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+      </div>
+      <p data-i18n="footer_desc">Conectamos viajeros con los mejores hospedajes de Copacabana, Bolivia.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61590263412489" target="_blank" class="social-link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://wa.me/59168146165" target="_blank" class="social-link" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://www.tiktok.com/@hotelessolymar" target="_blank" class="social-link" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+        <a href="https://t.me/68146165" target="_blank" class="social-link" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4 data-i18n="footer_h_estab">Establecimientos</h4><ul><li><a href="kantuta.html">Hostal La Kantuta</a></li><li><a href="venegas.html">Hostal Venegas</a></li><li><a href="sonia.html">Hostal Sonia</a></li><li><a href="lago-azul.html">Hotel Lago Azul</a></li><li><a href="sol-lago.html">Hostal Sol y Lago</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer_h_solymar">Solymar</h4><ul><li><a href="nosotros.html" data-i18n="footer_nosotros">Sobre nosotros</a></li><li><a href="hoteles.html" data-i18n="footer_todos">Todos los establecimientos</a></li><li><a href="contacto.html" data-i18n="footer_contacto">Contacto</a></li><li><a href="../admin/index.html" data-i18n="footer_admin">Panel Admin</a></li></ul></div>
+    <div class="footer-col"><h4 data-i18n="footer_h_contacto">Contacto</h4><ul class="footer-contact"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="footer_ubi">Copacabana, La Paz, Bolivia</span></li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contacto@solymar.bo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.19 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+591 68146165</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12,6 12,12 16,14"/></svg><span data-i18n="footer_horario">Atención: 7:00 AM – 10:00 PM</span></li></ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><p data-i18n="footer_copy">© 2025 Solymar · Plataforma Turística de Copacabana, Bolivia · Todos los derechos reservados</p></div></div>
+</footer>
+
+<a href="https://wa.me/59168146165" target="_blank" class="whatsapp-float" aria-label="WhatsApp"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+<script src="../js/i18n.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>

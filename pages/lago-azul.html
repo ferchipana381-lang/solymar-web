@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Lago Azul · Solymar Copacabana</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar scrolled" id="navbar">
+  <div class="nav-container">
+    <a href="../index.html" class="nav-brand">
+      <img src="../img/general/logo.png" alt="Solymar" class="logo-img" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="logo-mark logo-mark-fallback" style="display:none">S</div>
+      <div class="logo-text"><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html"       class="nav-link" data-i18n="nav_inicio">Inicio</a></li>
+      <li><a href="hoteles.html"        class="nav-link" data-i18n="nav_establecimientos">Establecimientos</a></li>
+      <li><a href="nosotros.html"       class="nav-link" data-i18n="nav_nosotros">Nosotros</a></li>
+      <li><a href="contacto.html"       class="nav-link" data-i18n="nav_contacto">Contacto</a></li>
+      <li><a href="../admin/index.html" class="nav-link nav-admin" data-i18n="nav_admin">Panel Admin</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- PAGE HERO -->
+<div class="page-hero" style="margin-top:80px">
+  <!-- IMAGEN 1: Fachada / imagen principal -->
+  <img src="../img/lago-azul/hero.jpg" alt="Hotel Lago Azul" class="page-hero-img">
+  <div class="page-hero-overlay"></div>
+  <div class="page-hero-content">
+    <div class="breadcrumb">
+      <a href="../index.html" style="color:var(--muted)">Inicio</a>
+      <span>›</span>
+      <a href="hoteles.html" style="color:var(--muted)">Establecimientos</a>
+      <span>›</span>
+      <span style="color:var(--gold-light)">Hotel Lago Azul</span>
+    </div>
+    <h1>Hotel Lago Azul</h1>
+    <p class="page-subtitle">Avenida Costanera No. 13 · Copacabana, La Paz, Bolivia</p>
+  </div>
+</div>
+
+<!-- PROPERTY INFO -->
+<section style="padding:48px 0 0; background:var(--dark-2); border-bottom:1px solid rgba(255,255,255,0.05)">
+  <div class="container">
+    <div style="display:grid; grid-template-columns:1fr auto; gap:40px; align-items:start; padding-bottom:40px">
+      <div>
+        <div style="display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap">
+          <div style="display:flex; align-items:center; gap:6px; background:rgba(184,151,58,0.1); border:1px solid rgba(184,151,58,0.25); padding:6px 14px; border-radius:100px">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="#f59e0b" stroke="none"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+            <span style="font-size:14px; color:var(--gold-light); font-weight:500">4.5</span>
+            <span style="font-size:13px; color:var(--muted)">· 62 reseñas</span>
+          </div>
+          <span style="font-size:13px; color:var(--muted)">Hotel · Copacabana, Bolivia</span>
+          <span style="font-size:13px; color:var(--muted)">· 24 habitaciones</span>
+        </div>
+        <p style="font-size:15px; color:rgba(245,243,239,0.7); line-height:1.7; max-width:680px">
+          El Hotel Lago Azul ofrece habitaciones amplias y luminosas en Copacabana. Cuenta con TV Cable, WiFi de alta velocidad, baños privados, cocina compartida, sala de televisión, estacionamiento y atención 24/7.
+        </p>
+        <div style="display:flex; flex-wrap:wrap; gap:20px; margin-top:24px">
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M5 12.55a11 11 0 0114.08 0"/><path d="M1.42 9a16 16 0 0121.16 0"/><path d="M8.53 16.11a6 6 0 016.95 0"/><path d="M12 20h.01"/></svg>
+            WiFi Gratuito
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="2" y="7" width="20" height="15" rx="2"/><polyline points="17,2 12,7 7,2"/></svg>
+            TV Cable
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 019.9-1"/></svg>
+            Baño Privado
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4a2 2 0 012 2v7H16V8zM12 17v4M8 17v4M16 17v4"/></svg>
+            Estacionamiento
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9,22 9,12 15,12 15,22"/></svg>
+            Restaurante
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; font-size:13px; color:var(--muted)">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+            Desayuno incluido
+          </div>
+        </div>
+      </div>
+      <div style="background:var(--dark-3); border:1px solid rgba(184,151,58,0.2); border-radius:var(--radius); padding:24px; min-width:220px; text-align:center">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:4px" data-i18n="prop_precio_desde">Precio desde</p>
+        <p style="font-family:var(--ff-display); font-size:42px; font-weight:300; color:var(--gold-light); line-height:1">180 Bs</p>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:20px" data-i18n="prop_por_persona">por persona / noche</p>
+        <a href="#habitaciones" class="btn-primary" style="display:block; text-align:center" data-i18n="bc_ver_hab">Ver habitaciones</a>
+        <a href="https://wa.me/59168146165?text=Hola,%20me%20interesa%20reservar%20en%20Hostal%20Venegas" target="_blank" style="display:flex; align-items:center; justify-content:center; gap:8px; margin-top:12px; padding:10px; border-radius:var(--radius-sm); background:#25d366; color:white; font-size:14px">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Consultar por WhatsApp
+        </a>
+      </div>
+    </div>
+
+    <!-- GALERÍA ADICIONAL -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; padding-bottom:40px">
+      <!-- IMAGEN 7: Comedor -->
+      <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:4/3; background:var(--dark-3)">
+        <img src="../img/lago-azul/galeria-comedor.jpg" alt="Comedor" data-i18n-alt="gal_comedor" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      </div>
+      <!-- IMAGEN 8: Recepción -->
+      <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:4/3; background:var(--dark-3)">
+        <img src="../img/lago-azul/galeria-recepcion.jpg" alt="Recepción" data-i18n-alt="gal_recepcion" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      </div>
+      <!-- IMAGEN 9: Áreas comunes -->
+      <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:4/3; background:var(--dark-3)">
+        <img src="../img/lago-azul/galeria-areas.jpg" alt="Áreas comunes" data-i18n-alt="gal_areas" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      </div>
+      <!-- IMAGEN 10: Vista exterior -->
+      <div style="border-radius:var(--radius-sm); overflow:hidden; aspect-ratio:4/3; background:var(--dark-3)">
+        <img src="../img/lago-azul/galeria-vistas.jpg" alt="Vistas de Copacabana" data-i18n-alt="gal_vistas" style="width:100%;height:100%;object-fit:cover" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TIPOS DE HABITACIONES -->
+<section class="rooms-section" id="habitaciones">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:36px">
+      <span class="section-tag" data-i18n="rooms_tag">Disponibilidad</span>
+      <h2 style="font-family:var(--ff-display); font-size:36px; font-weight:300; color:var(--white)" data-i18n="prop_tipos_hab">Tipos de Habitación</h2>
+      <p style="font-size:14px; color:var(--muted); margin-top:8px" data-i18n="prop_incl_desayuno">Todos incluyen: Baño privado · WiFi · TV Cable · Desayuno</p>
+    </div>
+    <div class="rooms-grid">
+
+      <!-- TIPO 1: MATRIMONIAL -->
+      <div class="room-card reveal-up" data-room-number="Matrimonial" data-room-name="Habitación Matrimonial" data-room-price="200" data-hotel="Hotel Lago Azul" data-room-id="LAZ-MATRI">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 2: Habitación Matrimonial -->
+          <img src="../img/lago-azul/hab-matrimonial.jpg" alt="Habitación Matrimonial" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_matrimonial">Matrimonial</p>
+          <h3 class="room-name" data-i18n="hab_matrimonial">Habitación Matrimonial</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/></svg> <span data-i18n="cap_2p">2 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_matrimonial">Cama matrimonial</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">360 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO 2: DOBLE -->
+      <div class="room-card reveal-up" style="animation-delay:.05s" data-room-number="Doble" data-room-name="Habitación Doble" data-room-price="200" data-hotel="Hotel Lago Azul" data-room-id="LAZ-DOBLE">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 3: Habitación Doble -->
+          <img src="../img/lago-azul/hab-doble.jpg" alt="Habitación Doble" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_doble">Doble</p>
+          <h3 class="room-name" data-i18n="hab_doble">Habitación Doble</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <span data-i18n="cap_2p">2 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_2ind">2 camas individuales</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">360 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO 3: TRIPLE -->
+      <div class="room-card reveal-up" style="animation-delay:.1s" data-room-number="Triple" data-room-name="Habitación Triple" data-room-price="300" data-hotel="Hotel Lago Azul" data-room-id="LAZ-TRIPLE">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 4: Habitación Triple -->
+          <img src="../img/lago-azul/hab-triple.jpg" alt="Habitación Triple" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_triple">Triple</p>
+          <h3 class="room-name" data-i18n="hab_triple">Habitación Triple</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <span data-i18n="cap_3p">3 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_3">3 camas</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">540 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO 4: CUÁDRUPLE -->
+      <div class="room-card reveal-up" style="animation-delay:.15s" data-room-number="Cuádruple" data-room-name="Habitación Cuádruple" data-room-price="400" data-hotel="Hotel Lago Azul" data-room-id="LAZ-CUAD">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 5: Habitación Cuádruple -->
+          <img src="../img/lago-azul/hab-cuadruple.jpg" alt="Habitación Cuádruple" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_cuadruple">Cuádruple</p>
+          <h3 class="room-name" data-i18n="hab_cuadruple">Habitación Cuádruple</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <span data-i18n="cap_4p">4 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_4">4 camas</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">720 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO 5: MATRIMONIAL + 1 SIMPLE -->
+      <div class="room-card reveal-up" style="animation-delay:.2s" data-room-number="Matri+1" data-room-name="Habitación Matrimonial + 1 Simple" data-room-price="300" data-hotel="Hotel Lago Azul" data-room-id="LAZ-M1S">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 6: Matrimonial + 1 Simple -->
+          <img src="../img/lago-azul/hab-matri-1s.jpg" alt="Matrimonial + 1 Simple" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_matri_1s">Matrimonial + 1 Simple</p>
+          <h3 class="room-name" data-i18n="hab_matri_1s">Habitación Matrimonial + 1 Simple</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <span data-i18n="cap_3p">3 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_matri_1ind">1 cama matrimonial + 1 individual</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">540 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TIPO 6: MATRIMONIAL + 2 SIMPLES -->
+      <div class="room-card reveal-up" style="animation-delay:.25s" data-room-number="Matri+2" data-room-name="Habitación Matrimonial + 2 Simples" data-room-price="400" data-hotel="Hotel Lago Azul" data-room-id="LAZ-M2S">
+        <div class="room-img-wrap">
+          <!-- IMAGEN 6b: Matrimonial + 2 Simples -->
+          <img src="../img/lago-azul/hab-matri-2s.jpg" alt="Matrimonial + 2 Simples" class="room-img" loading="lazy">
+          <span class="room-status available">✓ Disponible</span>
+        </div>
+        <div class="room-body">
+          <p class="room-type" data-i18n="tipo_matri_2s">Matrimonial + 2 Simples</p>
+          <h3 class="room-name" data-i18n="hab_matri_2s">Habitación Matrimonial + 2 Simples</h3>
+          <div class="room-capacity"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg> <span data-i18n="cap_4p">4 personas</span></div>
+          <div class="room-services"><span class="room-service" data-i18n="cama_matri_2ind">1 cama matrimonial + 2 individuales</span><span class="room-service" data-i18n="serv_bano">Baño privado</span><span class="room-service">WiFi</span><span class="room-service">TV Cable</span><span class="room-service" data-i18n="serv_desayuno_incl">Desayuno</span></div>
+          <div class="room-footer">
+            <div class="card-price"><span class="price-from">desde</span><span class="price-num">720 Bs</span><span class="price-per">/noche</span></div>
+            <button class="reserve-btn">Reservar →</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- UBICACIÓN / GOOGLE MAPS -->
+<section style="padding:60px 0; background:var(--dark-2); border-top:1px solid rgba(255,255,255,0.05)">
+  <div class="container">
+    <div class="section-header reveal" style="text-align:left; margin-bottom:32px">
+      <span class="section-tag">Ubicación</span>
+      <h2 style="font-family:var(--ff-display); font-size:32px; font-weight:300; color:var(--white)">¿Cómo llegar?</h2>
+      <p style="font-size:14px; color:var(--muted); margin-top:8px">Avenida Costanera No. 13 · Copacabana, La Paz, Bolivia</p>
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 320px; gap:24px; align-items:start">
+
+      <!-- MAPA EMBED -->
+      <div style="border-radius:var(--radius); overflow:hidden; border:1px solid rgba(184,151,58,0.2); position:relative">
+        <iframe
+          src="https://maps.google.com/maps?q=Hotel+Lago+Azul+Copacabana+Bolivia&t=&z=17&ie=UTF8&iwloc=&output=embed"
+          width="100%" height="420" style="border:0; display:block; filter:grayscale(20%) contrast(1.05)"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación Hotel Lago Azul">
+        </iframe>
+      </div>
+
+      <!-- TARJETA DE DIRECCIÓN -->
+      <div style="display:flex; flex-direction:column; gap:16px">
+        <div style="background:var(--dark-3); border:1px solid rgba(184,151,58,0.2); border-radius:var(--radius); padding:24px">
+          <div style="display:flex; align-items:center; gap:10px; margin-bottom:16px">
+            <div style="width:36px; height:36px; border-radius:50%; background:rgba(184,151,58,0.15); border:1px solid rgba(184,151,58,0.3); display:flex; align-items:center; justify-content:center">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gold)" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <p style="font-size:14px; font-weight:500; color:var(--white)">Hotel Lago Azul</p>
+          </div>
+          <p style="font-size:13px; color:var(--muted); line-height:1.6; margin-bottom:16px">Avenida Costanera No. 13<br>Copacabana, La Paz, Bolivia</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=Hotel+Lago+Azul+Copacabana+Bolivia"
+             target="_blank"
+             style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; background:rgba(184,151,58,0.1); border:1px solid rgba(184,151,58,0.3); border-radius:var(--radius-sm); color:var(--gold-light); font-size:13px; text-decoration:none; transition:all .2s"
+             onmouseover="this.style.background='rgba(184,151,58,0.2)'"
+             onmouseout="this.style.background='rgba(184,151,58,0.1)'">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Ver en Google Maps
+          </a>
+        </div>
+
+        <!-- CÓMO LLEGAR -->
+        <div style="background:var(--dark-3); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius); padding:24px">
+          <p style="font-size:13px; font-weight:500; color:var(--white); margin-bottom:12px">¿Cómo llegar?</p>
+          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:10px">
+            <li style="display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--muted)">
+              <span style="color:var(--gold); margin-top:2px">🚌</span>
+              Desde La Paz: bus directo desde Terminal de Buses (3.5 hrs)
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--muted)">
+              <span style="color:var(--gold); margin-top:2px">🚕</span>
+              Taxi disponible desde la Plaza Principal
+            </li>
+            <li style="display:flex; align-items:flex-start; gap:10px; font-size:13px; color:var(--muted)">
+              <span style="color:var(--gold); margin-top:2px">📍</span>
+              Copacabana, a orillas del Lago Titicaca (3,812 m.s.n.m.)
+            </li>
+          </ul>
+        </div>
+
+        <!-- BOTÓN WAZE -->
+        <a href="https://waze.com/ul?ll=-16.169,-69.0858&navigate=yes"
+           target="_blank"
+           style="display:flex; align-items:center; justify-content:center; gap:10px; padding:12px; background:var(--dark-3); border:1px solid rgba(255,255,255,0.06); border-radius:var(--radius); color:var(--muted); font-size:13px; text-decoration:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16 10,8"/></svg>
+          Abrir en Waze
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 data-i18n="modal_title">Solicitud de Reserva</h2>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div id="formContent">
+      <div class="modal-room-info">
+        <div><p class="ri-num" id="riNum"></p><p class="ri-name" id="riName"></p></div>
+        <p class="ri-price" id="riPrice"></p>
+      </div>
+      <form id="reservationForm">
+        <input type="hidden" id="modalHotel" name="hotel">
+        <input type="hidden" id="modalRoom"  name="habitacion_id">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">Nombre *</label><input type="text" class="form-input" name="nombre" placeholder="Ej: María" required></div>
+          <div class="form-group"><label class="form-label">Apellido *</label><input type="text" class="form-input" name="apellido" placeholder="Ej: González" required></div>
+          <div class="form-group"><label class="form-label">CI / Pasaporte *</label><input type="text" class="form-input" name="documento" placeholder="Número de documento" required></div>
+          <div class="form-group"><label class="form-label">Nacionalidad *</label>
+            <select class="form-select" name="nacionalidad" required>
+              <option value="">Seleccionar...</option>
+              <option>Bolivia</option><option>Argentina</option><option>Brasil</option><option>Chile</option>
+              <option>Colombia</option><option>Ecuador</option><option>Perú</option><option>Uruguay</option>
+              <option>Venezuela</option><option>Estados Unidos</option><option>España</option>
+              <option>Francia</option><option>Alemania</option><option>Otro</option>
+            </select>
+          </div>
+          <div class="form-group full"><label class="form-label">Correo electrónico *</label><input type="email" class="form-input" name="correo" placeholder="correo@ejemplo.com" required></div>
+          <div class="form-group"><label class="form-label">Teléfono</label><input type="tel" class="form-input" name="telefono" placeholder="+591..."></div>
+          <div class="form-group"><label class="form-label">WhatsApp</label><input type="tel" class="form-input" name="whatsapp" placeholder="+591..."></div>
+          <div class="form-group"><label class="form-label">Check-in *</label><input type="date" class="form-input" name="fecha_ingreso" id="mCheckin" required></div>
+          <div class="form-group"><label class="form-label">Check-out *</label><input type="date" class="form-input" name="fecha_salida" id="mCheckout" required></div>
+          <div class="form-group"><label class="form-label">Cantidad de personas *</label>
+            <select class="form-select" name="cantidad_personas" required>
+              <option>1 persona</option><option selected>2 personas</option><option>3 personas</option><option>4 personas</option><option>5+ personas</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Adelanto realizado (Bs)</label><input type="number" class="form-input" name="adelanto" placeholder="0" min="0"></div>
+          <div class="form-group full"><label class="form-label">Observaciones</label><textarea class="form-textarea" name="observaciones" placeholder="Llegada tarde, requerimientos especiales, etc."></textarea></div>
+        </div>
+        <button type="submit" class="form-submit">Confirmar Reserva</button>
+        <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:12px">Recibirás confirmación en las próximas 2 horas.</p>
+      </form>
+    </div>
+    <div id="formSuccess" style="display:none">
+      <div class="form-success">
+        <div class="success-icon">✓</div>
+        <h3>¡Reserva enviada!</h3>
+        <p>Tu solicitud fue registrada exitosamente.<br>
+        <strong style="color:var(--gold-light)">Código: <span id="successRef"></span></strong></p>
+        <a href="https://wa.me/59168146165" target="_blank" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;padding:12px 24px;background:#25d366;color:white;border-radius:var(--radius-sm);font-size:14px">Confirmar por WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SITE FOOTER -->
+<footer class="footer">
+  <div class="footer-top"><div class="container"><div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-logo">
+        <img src="../img/general/logo.png" alt="Solymar" class="logo-img footer-logo-img" onerror="this.style.display='none'">
+        <div><span class="logo-main">SOLYMAR</span><span class="logo-sub">Copacabana · Bolivia</span></div>
+      </div>
+      <p data-i18n="footer_desc">Conectamos viajeros con los mejores hospedajes de Copacabana, Bolivia.</p>
+      <div class="social-links">
+        <a href="https://www.facebook.com/profile.php?id=61590263412489" target="_blank" class="social-link" aria-label="Facebook"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://wa.me/59168146165" target="_blank" class="social-link" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="https://www.tiktok.com/@hotelessolymar" target="_blank" class="social-link" aria-label="TikTok"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.78 1.52V6.76a4.85 4.85 0 01-1.01-.07z"/></svg></a>
+        <a href="https://t.me/68146165" target="_blank" class="social-link" aria-label="Telegram"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col"><h4 data-i18n="footer_h_estab">Establecimientos</h4><ul><li><a href="kantuta.html">Hostal La Kantuta</a></li><li><a href="venegas.html">Hotel Lago Azul</a></li><li><a href="sonia.html">Hostal Sonia</a></li><li><a href="lago-azul.html">Hotel Lago Azul</a></li><li><a href="sol-lago.html">Hostal Sol y Lago</a></li></ul></div>
+    <div class="footer-col"><h4>Solymar</h4><ul><li><a href="nosotros.html">Sobre nosotros</a></li><li><a href="hoteles.html">Todos los establecimientos</a></li><li><a href="contacto.html">Contacto</a></li><li><a href="../admin/index.html">Panel Admin</a></li></ul></div>
+    <div class="footer-col"><h4>Contacto</h4><ul class="footer-contact"><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>Copacabana, La Paz, Bolivia</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>contacto@solymar.bo</li><li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 10.8 19.79 19.79 0 01.22 2.19 2 2 0 012.18 0h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.91 7.91a16 16 0 006.09 6.09l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>+591 68146165</li></ul></div>
+  </div></div></div>
+  <div class="footer-bottom"><div class="container"><p>© 2025 Solymar · Plataforma Turística de Copacabana, Bolivia · Todos los derechos reservados</p></div></div>
+</footer>
+
+<a href="https://wa.me/59168146165" target="_blank" class="whatsapp-float" aria-label="WhatsApp">
+  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script src="../js/i18n.js"></script>
+<script src="../js/main.js"></script>
+</body>
+</html>
